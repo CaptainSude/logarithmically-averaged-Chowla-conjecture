@@ -1,0 +1,1935 @@
+% Typeset with pdfLaTeX. Run three times for cross-references.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{microtype,xcolor}
+\usepackage[textwidth=431pt,textheight=673pt,headsep=16pt,headheight=15pt,footskip=23pt,includehead=false,centering]{geometry}
+\usepackage{fancyhdr}
+\definecolor{link}{HTML}{154D76}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,pdfauthor={},pdftitle={The logarithmically averaged Chowla conjecture},pdfsubject={A proposed proof under Dirichlet GRH for logarithmic means on long windows}]{hyperref}
+\renewcommand{\ttdefault}{lmtt}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\scshape The logarithmically averaged Chowla conjecture}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nt}[1]{\|#1\|_{\R/\Z}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\blue}[1]{\textcolor{link}{#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\repo}[2]{\href{https://github.com/CaptainSude/binary-disjunctivity-of-liouville-sign-constant/blob/350b2149b4089c2b8699b6be7a79f28444d5ae97/Liouville/#1.lean}{\code{#2}}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\GT}{Green and Tao~\cite{GT}}
+\newcommand{\GTZ}{Green, Tao and Ziegler~\cite{GTZ}}
+\newcommand{\TT}{Tao and Ter\"av\"ainen~\cite{uniformity}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+\thispagestyle{opening}
+\pdfbookmark[0]{The logarithmically averaged Chowla conjecture}{title}
+\begin{center}
+{\fontsize{16.4}{21}\selectfont\scshape The logarithmically averaged\\[3pt] Chowla conjecture\par}
+\end{center}
+\medskip
+\begingroup\small
+\leftskip=21pt \rightskip=21pt
+\noindent\textsc{Abstract.}
+We give a proposed proof, assuming the generalized Riemann hypothesis for
+Dirichlet $L$-functions, that for every fixed $k\ge1$ and distinct integers
+$h_1,\ldots,h_k$,
+\[
+ \sum_{X/\omega<n\le X}\frac{\lambda(n+h_1)\cdots\lambda(n+h_k)}n
+       =o(\log\omega)
+ \qquad ((\log X)^c\le\omega\le X)
+\]
+for any fixed $c>0$, where $\lambda$ is the Liouville function.
+The main step transfers Gowers uniformity from intervals longer than
+every fixed power of $\log X$ to intervals of length $(\log X)^\eta$
+for every fixed $\eta>0$. We use division by primes to pass to longer
+intervals and a binomial inversion to recover identities at the original
+length. In particular one may take $\omega=X$. The argument
+does not treat all functions $\omega$ tending to infinity.\par
+\endgroup
+
+\section{Introduction}\label{intro}
+Let $\lambda$ be the completely multiplicative function satisfying
+$\lambda(p)=-1$ at every prime $p$. Thus $\lambda(n)=(-1)^{\Omega(n)}$,
+where prime factors are counted with multiplicity. The Chowla
+conjecture~\cite{Chowla} predicts that the signs at distinct translates of a random
+integer behave like independent fair signs. In its logarithmic form
+an integer $n$ is sampled with probability proportional to $1/n$.
+
+\begin{conj}[Logarithmic Chowla, prefix form]\label{prefix}
+For every fixed $k\ge1$ and distinct nonnegative integers
+$h_1,\ldots,h_k$ one has
+\begin{equation}\label{prefix-e}
+  \frac1{\log X}\sum_{n\le X}
+   \frac{\lambda(n+h_1)\cdots\lambda(n+h_k)}n\longrightarrow0 .
+\end{equation}
+\end{conj}
+
+For example, the conjecture predicts logarithmic frequency $1/16$
+for each string of four consecutive signs. In general, expanding
+$2^{-k}\prod_i(1+\sigma_i\lambda(n+h_i))$ shows that
+\eqref{prefix-e} for all nonempty subsets of the shifts is equivalent
+to frequency $2^{-k}$ for every prescribed sign vector $\sigma$.
+
+Tao~\cite[Theorem 1.2]{Tao2} proved the two-point case and
+Tao and Ter\"av\"ainen~\cite[Corollary 1.8]{odd} proved all odd orders.
+Their results allow the average over $X/\omega<n\le X$ for any
+$\omega\to\infty$, $\omega\le X$. In the argument below the
+first case of interest is $k=4$. The distinction between odd and even
+orders already appears in the identity
+\[
+   \prod_{i=1}^k\lambda(pn+ph_i)
+       =(-1)^k\prod_{i=1}^k\lambda(n+h_i).
+\]
+For even $k$ the sign on the right gives no cancellation.
+
+\begin{thm}\label{main}
+Assume Dirichlet GRH in the form \eqref{grh} below. For every $k\ge1$,
+every fixed set of distinct integer shifts $h_1,\ldots,h_k$ and every
+$c>0$,
+\begin{equation}\label{result}
+ \frac{1}{\log\omega}\sum_{X/\omega<n\le X}
+       \frac1n\prod_{i=1}^k\lambda(n+h_i)=o(1)
+       \qquad ((\log X)^c\le\omega\le X).
+\end{equation}
+The error is uniform in this range of $\omega$ as $X\to\infty$.
+\end{thm}
+
+We may assign arbitrary signs at nonpositive arguments. Taking
+$\omega=X$ gives Conjecture~\ref{prefix} under the same hypothesis.
+The stronger window formulation of \cite[Conjectures 1.3--1.4]{equiv}
+also allows $\log\omega=o(\log\log X)$. Neither that remaining range
+nor ordinary, unweighted Chowla is claimed here.
+
+\subsection{The reduction to short intervals}
+Put $[H]=\{1,\ldots,H\}$. For an integer interval $J$ the $2^r$-th
+power of $\|f\|_{U^r(J)}$ is the mean of
+\[
+ \prod_{\nu\in\{0,1\}^r}\mathcal C^{|\nu|} f(x+\nu\cdot h)
+\]
+over the integer tuples $(x,h_1,\ldots,h_r)$ with every vertex in
+$J$. Here $\mathcal C$ denotes conjugation. Equivalently extend by zero
+in a sufficiently large cyclic group and divide the resulting norm
+by the norm of $\one_J$. We use real inputs except in exponential sums.
+
+Fix $r\ge3$. The estimate we need for the Liouville function is
+\begin{equation}\label{L}
+ \frac{1}{Y}\sum_{Y\le x<2Y}\|\lambda\|_{U^r(x+[H])}=o(1)
+ \quad\text{if}\quad
+ \log\log Y=o(\log H),\quad \log H=o(\log Y),
+\end{equation}
+along every sequence of integers $Y,H\to\infty$ in this range.
+For instance, $H=\lfloor(\log Y)^{\log\log\log Y}\rfloor$ is allowed,
+but $H=\lfloor(\log Y)^{10}\rfloor$ is not. The following proposition
+passes from the first kind of length to the second.
+
+\begin{prop}[Change of interval length]\label{transfer}
+Assume \eqref{L} at order $r$. Set $L=\log X$, fix $a>0$ and $t>0$,
+and partition $\N$ into consecutive intervals $J$ of length
+$\lfloor L^t\rfloor$, starting at $1$. Then
+\begin{equation}\label{localnorm}
+ \frac1{a\log L}\sum_{J\subset (X/L^a,X]}
+   \bigg(\sum_{n\in J}\frac1n\bigg)\|\lambda\|_{U^r(J)}^{2^r}=o(1).
+\end{equation}
+\end{prop}
+
+For the prefix problem the relevance of the lengths $(\log X)^t$ was
+identified by Matom\"aki, Radziwi\l\l, Tao, Ter\"av\"ainen and
+Ziegler~\cite[Proposition 1.7]{MRTTZ}. We first give the reduction
+in the window needed here. The proof of Proposition~\ref{transfer}
+occupies Sections~\ref{space}--\ref{return}. Its main difficulty is
+that a test function witnessing a large local norm may change from
+one interval to the next.
+
+\lead{Idea of the proof}
+A prime $p$ near $L^y$ takes an interval of length $L^t$ to a grid
+inside one of length $L^{t+y}$. Multiplication by $p$ reads a test on
+the longer interval along this grid. Its adjoint averages over prime
+divisors and gives a way of going in the other direction. We show
+that, after projection onto structured functions, the two averages
+have the same norm for sufficiently small $y$. This produces a
+sequence of tests at increasing lengths. Far along this sequence the intervals are long enough that
+two prime operations commute. A decomposition in independent prime
+variables brings the resulting inner product identity back to the
+first term. In particular
+one can lift a nonzero correlation to lengths where \eqref{L} applies,
+without requiring a uniform bound on the complexity of the lifted tests.
+
+\lead{Status of the proof}
+Appendix~\ref{bridge} gives the proposed deduction of \eqref{L}
+from Dirichlet GRH. The accompanying Lean files check the implication
+from six explicit hypotheses to \eqref{L} and a scalar binomial
+lemma. The arguments for those hypotheses and for the passage
+from \eqref{L} to Theorem~\ref{main} are given here on paper.
+The full theorem has not been verified in Lean.
+
+\section{From short intervals to fixed shifts}\label{fixed}
+We prove Theorem~\ref{main} assuming Proposition~\ref{transfer} and
+\eqref{L} for $r=\max(k,4)-1$. It suffices first to consider
+\[
+              Y=X/L^a,\qquad Y<n\le X
+\]
+for fixed $a>0$. Let $\E_n$ denote expectation with weights proportional
+to $1/n$ on this interval. A translation by $j$ costs $O(|j|/Y)$ in
+total variation for $|j|\le Y/2$. Write
+\[
+ F_q(n)=\prod_{i=1}^k\lambda(n+h_iq),\qquad A(q)=\E_n F_q(n).
+\]
+The desired quantity is $A(1)$. We compare it with $A(p)$ at many
+primes simultaneously, following the entropy argument of
+\cite{Tao2,odd,MRTTZ}.
+
+\begin{lemma}\label{entropy}
+One has
+\begin{equation}\label{entropy-e}
+ \sum_{p\le\sqrt L}\frac{|A(p)-(-1)^k A(1)|^2}{p}\ll_{a,\mathbf h}1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $P=2^j$, $j\ge1$, let $B_j$ be the block $\lambda(n+i)$,
+$-CP\le i<CP$, for an integer $C>3+2\max|h_i|$. Let $Y_j$
+record the residues of $n$ at primes in $[P,2P)$ up to $\sqrt L$.
+All these residues together are within $O(\exp(2\sqrt L)/Y)$ in total
+variation of independent uniform residues. This follows by summing
+the partial summation error $O(1/Y)$ over classes modulo the product
+of the primes.
+
+Write $\mathsf H$ and $\mathsf I$ for entropy and mutual information.
+Put $H_j=\mathsf H(B_j\mid Y_{<j})$ and
+$I_j=\mathsf I(B_j;Y_j\mid Y_{<j})$. Splitting $B_{j+1}$ in half
+gives
+\[
+ H_{j+1}\le 2(H_j-I_j)+o(1),\qquad
+ \sum_{P\le p<2P,\ p\le\sqrt L}\mathsf I(B_j;n\bmod p)\le I_j+o(1).
+\]
+Indeed the two halves are translates by $\pm CP$, which permute
+the conditioning residues. The second inequality follows from the
+chain rule and near independence of the residue variables. All errors
+sum to $o(1)$ by entropy continuity, since the logarithms of the
+alphabet sizes are $O_C(\sqrt L)$ and the translation error is
+$O_C(P/Y)$. Divide by $P$ and telescope to obtain $\sum_j I_j/2^j\ll_C1$
+over the bands in question.
+
+For each such $p$, insertion of $p\one_{p\mid n}$ into $A(p)$ gives
+$(-1)^k A(1)+O(\log p/(a\log L)+p/Y)$ by substitution. To estimate
+the change, average over translations by $0\le i<p$. This gives,
+up to $O(p^2/Y)$ in expectation, the test
+\[
+      p^{-1}\sum_{i=0}^{p-1}(p\one_{p\mid n+i}-1)F_p(n+i).
+\]
+It has modulus at most two, depends just on $B_j,n\bmod p$, and
+has expectation zero for an independent uniform residue. Pinsker's
+inequality bounds its expectation in modulus by
+$O(\mathsf I(B_j;n\bmod p)^{1/2}+p/Y)$. Squaring and summing gives
+\eqref{entropy-e}, since $\sum_{p\le z}(\log p)^2/p\ll(\log z)^2$.
+\end{proof}
+
+\begin{lemma}\label{primesteps}
+Fix $0<\rho<1/2$. Uniformly for $L^\rho\le D\le\sqrt L$,
+the mean of $A(p)$ on primes in $[D,2D)$ is $o(1)$.
+\end{lemma}
+\begin{proof}
+Take $D$ integral, rounding endpoints if necessary. Recenter at
+$h_1$ by translation, with negligible error. Add factors identically
+one at new distinct offsets if necessary, giving $K=r+1$ factors
+$f_i(n+b_iq)$ with $b_1=0$ and $f_1=\lambda$.
+
+By the prime number theorem we may take the integer mean weighted by
+the von Mangoldt function $\Lambda(q)$. For $W=\prod_{p<w}p$ put
+$C_w(q)=W\one_{(q,W)=1}/\varphi(W)$. We use
+\begin{equation}\label{cramer}
+ \|\Lambda-C_w\|_{U^j([N])}\ll_j w^{-\gamma_j}+o(1)
+ \quad (j\ge2,\ \gamma_j>0),
+\end{equation}
+from \cite[Theorem 1.3]{uniformity}, with $w$ fixed first.
+Replacing $\Lambda$ by $C_w$ costs $O_{\mathbf b,K}(w^{-\gamma_K})+o(1)$.
+Indeed translate $n$ also by an independent $x\in[D]$. Work for
+each $n$ on a cyclic group of prime order comparable to $D$ and
+larger than $10(K+1)(1+\max |b_i|)D$, taking signed representatives.
+Attach the cutoff on $x$ to the first factor and the cutoff on $q$
+to the weight difference. Cauchy--Schwarz along the $K$ directions
+$(-b_i,1)$ leaves the $U^K$ norm of the weight difference.
+Subtract two prefixes in \eqref{cramer}. The normalization factors are
+bounded, and the translation cost tends to zero by the bounded mean
+absolute weight.
+
+For clarity, each Cauchy--Schwarz step conditions on the form
+$x+b_iq$ and the increments introduced so far. All copies of that
+bounded factor then drop out. The two points on the same fibre
+differ by a uniform multiple of $(-b_i,1)$, so the target $q$
+acquires a new uniform increment at each step.
+
+Now keep $w$ fixed and partition the original $n$-interval into
+blocks of length $D$. On each, replace harmonic weights by uniform
+weights, at negligible cost. Use the same cyclic group with $x$
+the location in the block. Approximate $C_w(q)\one_{[D,2D)}(q)$
+in normalized $L^1$ to any given accuracy by a Fourier sum of bounded
+coefficient mass independently of $D$. Expand the periodic factor and
+truncate about the nearest cyclic frequency of each term. At distance
+$j\ge1$ the coefficients are $O(1/j)$ by the geometric sum, so
+Parseval controls the tail. Each character splits between sites two
+and three since their forms are independent. The $r$ directions
+$(-b_i,1)$, $2\le i\le K$, now leave the $U^r$ norm on the first
+block, since $b_i\ne0$ there.
+
+The harmonic mean of these block norms tends to zero uniformly.
+Indeed, if a positive fraction of the mass came from blocks of norm
+at least $\delta>0$, the interval inverse theorem of
+Section~\ref{space} would give a correlation bounded below on each
+such block with a nilsequence of fixed complexity. Restrict these
+tests to the grid intervals of length $\lfloor L^{\rho/2}\rfloor$,
+losing $O(L^{-\rho/2})$ at crossings. The direct estimate
+\eqref{direct} and \eqref{localnorm} make their total correlation
+$o(1)$, a contradiction. Send the Fourier approximation error to
+zero and then $w$ to infinity.
+\end{proof}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+The full dyadic bands in $[L^\rho,\sqrt L]$ have combined reciprocal
+prime mass $\log(1/(2\rho))+o(1)$. By Lemma~\ref{entropy} one of
+them has mean square discrepancy $\ll_{a,\mathbf h}1/\log(1/(2\rho))$,
+also for uniform prime weights by comparison within the band.
+Lemma~\ref{primesteps} and Cauchy--Schwarz give
+$\limsup |A(1)|\ll_{a,\mathbf h}(\log(1/(2\rho)))^{-1/2}$.
+Let $\rho\downarrow0$.
+
+This proves the result for $\omega=L^a$, uniformly for $a$ in
+any compact subinterval of $(0,\infty)$ by comparison of endpoints
+on a finite mesh. For the full range in \eqref{result}, discard
+$n\le\exp(4\sqrt L)$ if present, at relative cost $O(1/\sqrt L)$.
+Divide the remaining interval in $\log n$ into equal parts of lengths
+between $(c/2)\log L$ and $c\log L$ by rounding the number of
+parts up. At every new upper endpoint $X'$ one has
+$\frac12\log L\le\log\log X'\le\log L$. The preceding uniform
+estimate applies to every part, so summing proves the assertion.
+\end{proof}
+
+\section{Structured functions on intervals}\label{space}
+We turn to Proposition~\ref{transfer}. Write $m=2^r$ and $d=r-1$.
+The two parameters of a short interval will be its position
+$u=\log(n/X)/\log L$ and its length exponent $s$, corresponding
+to length $L^s$. Multiplication by a prime $p$ near $L^y$ increases
+both $u$ and $s$ by $y$ if one takes the convex hull of the resulting
+grid. Keeping track of position permits the use of windows of
+logarithmic length comparable to $\log L$.
+
+\subsection{Local norms and nilsequences}\label{inverse}
+A test of degree $d$ is a real one-bounded sequence $F(g(n)\Gamma)$
+on a filtered nilmanifold $G/\Gamma$. We use the conventions of
+\cite[\S\S4--5]{GTZ}. The group is connected, simply connected and
+nilpotent, the filtration is rational with $G_0=G_1=G$, $G_{d+1}=1$,
+and $g$ is a polynomial sequence for this filtration. Bounded complexity
+means a fixed finite list of filtered nilmanifolds and a uniform
+Lipschitz bound on $F$. The path may vary freely.
+
+We use both directions of the inverse theorem. A real one-bounded
+function with interval $U^r$ norm at least $\delta>0$ correlates
+with a test of complexity bounded in terms of $r,\delta$ by at least
+$c(r,\delta)>0$. This is GI($d$) of \cite[Conjecture 1.2 and
+Theorem 1.3]{GTZ}, with \cite{U3} for $d=2$. A linear orbit is a
+filtered polynomial path, and one may rotate and take a real part.
+Conversely, for a test $f$ of bounded complexity and any real $h$,
+\begin{equation}\label{direct}
+  |\E_J hf|\le\eps\E_J |h|+C_{\eps}\|h\|_{U^r(J)}
+\end{equation}
+with the constant also depending on $r$ and the complexity. The
+absence of a supremum bound on $h$ will be useful for divisor sums.
+
+\begin{proof}[Proof of \eqref{direct}]
+Label the vertices of an $r$-cube by subsets of $[r]$. Write
+$\iota_E(a)$ for the configuration equal to $a\in G_{|E|}$ at
+vertices containing $E$, and the identity elsewhere. By
+\cite[Definition B.2 and Theorem B.3]{GTZ} a polynomial path on
+an affine integer cube belongs to the group generated by these
+configurations. The commutator of two such elements is supported
+on the face for the union, with value in
+$G_{|E|+|E'|}\subset G_{|E\cup E'|}$. Thus each earlier face
+normalizes the subgroup of later ones in order of increasing
+cardinality. Collect the factors in this order, one per face.
+
+Their image modulo $\Gamma$ is compact. Indeed right multiplication by
+a lattice face factor reduces the coefficient at that face modulo
+$\Gamma\cap G_{|E|}$ without changing earlier ones. If two cubes agree
+in the quotient at every proper subset, their pointwise quotient $a^{-1}b$ has lattice entries there. Recovering coefficients at their own
+vertices puts every coefficient in the lattice, since $G_r=1$.
+The last vertex is therefore a continuous function of the others by
+compactness. Applying this to a reversed path cube recovers the origin.
+
+By Stone--Weierstrass, approximate the observable at the origin within
+$\eps$ by a sum of products of bounded continuous functions at the other
+vertices. A finite net for the Lipschitz class makes the bounds uniform.
+For $J=[N]$ pad into a cyclic group of order between $10(r+1)N$ and
+$20(r+1)N$. Extend $h$ by zero and evaluate the path on the needed
+signed representatives. Average over increments $v_i$ with smooth
+nonnegative weights in $v_i/N$ supported in $(-1,1)$ and normalized
+to mean one. The Fourier coefficients have bounded absolute sum by
+two differences. Split each character of $v_i$ between the origin
+and its singleton. Gowers--Cauchy--Schwarz and invariance under
+linear modulation give \eqref{direct}, since the padding ratio is fixed.
+\end{proof}
+
+\subsection{The limiting space}
+Fix any sequence $X\to\infty$ and a nonprincipal ultralimit, denoted
+by $\lim_X$. Put
+\[
+ u(n)=\frac{\log(n/X)}{\log L},\qquad
+ \mu_X(n)=\frac1{n\log L},\qquad
+ \langle f,g\rangle=\lim_X\sum_{n\ge1}\mu_X(n) f_X(n)g_X(n).
+\]
+Start with bounded real arrays supported on bounded intervals of $u$,
+identify vectors at distance zero, and complete in this inner product
+to obtain $\HH$. Position has Lebesgue measure in the limit.
+We use ordinary probability arguments on fixed position intervals
+after normalization. Formally the joint laws of bounded arrays
+on such an interval are specified by their integrals against continuous
+cylinder functions. The resulting probability measure on the product
+of the compact ranges realizes the completion in $L^2$, by density.
+Bounded limits admit bounded representatives by diagonal selection.
+
+A tile at exponent $s>0$ is one of the consecutive intervals of length
+$\lfloor L^s\rfloor$ starting at $1$. Write $\W_s$ for the closed
+span in $\HH$ of arrays which on each tile are a test of degree $d$.
+The complexity is uniform for one array, but both the path and the
+observable may change from tile to tile. Products and finite sums up
+to rescaling are tests on product manifolds. Clipping preserves this
+class, so bounded vectors admit approximations with the same bound.
+On any bounded position interval the orthogonal projection $P_s$
+is conditional expectation on the generated factor. Position
+cutoffs commute with $P_s$ since tiles meeting an endpoint have
+negligible mass. For $v>s$ one has $\W_v\subset\W_s$ by restriction
+and discarding crossings. Write
+\[
+ \W_{s-}=\bigcap_{0<t<s}\W_t,\qquad P_{s-}=\lim_{t\uparrow s}P_t
+\]
+in the strong operator topology, using nesting.
+
+Define the local seminorm on bounded arrays of bounded position support by
+\[
+ \U_s(f)^m=\lim_X\sum_{J\text{ at }s}\mu_X(J)\|f\|_{U^r(J)}^m .
+\]
+On tiles meeting a fixed bounded position interval, normalized uniform
+and harmonic weights agree to relative error $o(1)$. Every cube vertex has marginal density $O_r(1/|J|)$, so the
+seminorm extends continuously to $L^m$ on each such interval by H\"older. The inverse theorem
+gives
+\begin{equation}\label{null}
+            f\perp\W_s\quad\Longrightarrow\quad\U_s(f)=0
+\end{equation}
+for bounded $f$ of bounded position support. Otherwise choose witnesses
+of positive correlation separately on the tiles above a fixed threshold
+and zero elsewhere. To prove \eqref{localnorm} it thus suffices to prove
+\begin{equation}\label{goal}
+           P_s(\lambda\one_I)=0
+           \quad (s>0,\ I\text{ a bounded position interval}),
+\end{equation}
+where $\one_I$ always cuts off in $u$. Indeed take $I=[-a,0]$ and
+recall that the ultralimit was arbitrary.
+
+
+\subsection{Counting prime factors}
+For a band $A=(\alpha,\beta]$, $0<\alpha<\beta<\infty$, let
+$p\in A$ mean $L^\alpha<p\le L^\beta$. Put
+\[
+ Z_{A,X}=\sum_{p\in A}\frac1p\longrightarrow Z_A=\log(\beta/\alpha),
+ \qquad N_A(n)=\sum_{p\in A}\one_{p\mid n}.
+\]
+In what follows $\E_{p\in A}$ assigns mass $1/(pZ_{A,X})$ to each
+prime. The endpoints of every band are fixed before the limit in $X$.
+
+\begin{lemma}\label{poisson}
+On any bounded position interval of positive length, the limiting
+process of the counts $N_A(n+j)$ for disjoint bands $A$ and integer
+$j$ consists of independent Poisson variables of means $Z_A$.
+It is independent of the shift process of any bounded $f\in\W_s$,
+$s>0$. These assertions hold for all fixed count moments.
+\end{lemma}
+\begin{proof}
+Expand joint falling factorial moments. A prime cannot divide two
+distinct fixed translates once $X$ is large. For distinct primes the
+Chinese remainder theorem gives the product of their reciprocal
+densities with error $X^{-1+o(1)}$ by partial summation. There are
+only $L^{O(1)}$ terms. Repeated primes omitted from the product
+of the means cost $o(1)$ since $\sum_{p\in A}p^{-2}=o(1)$.
+This gives the Poisson moments, which determine the law, and bounded
+higher moments give uniform integrability.
+
+The limiting shift processes are stationary. A bounded test process
+has entropy zero. On any fixed word length the word lies in a single
+tile with probability tending to one. At fixed accuracy, the possible
+words of length $M$ from one test have covering number $M^{O(1)}$ in the supremum norm.
+Indeed translate the path to $[M]$, reduce polynomial parameters to a
+compact box as in Appendix~\ref{chartinv}, use an inverse polynomial
+mesh and a fixed net for the Lipschitz functions. Quantize at continuity
+points of the marginal law. The expected fraction of entries near the
+cuts can be made arbitrarily small, so the entropy rate of the
+quantized process is zero by the binary entropy bound for the errors.
+Finite joins and bounded $L^2$ limits preserve this conclusion, the
+latter by passing to the join of a sequence of approximants.
+
+Finally truncate the counts to a finite alphabet. In a stationary
+joining with a finite zero-entropy process the joint entropy rate is
+exactly the count entropy, by the lower bound from the counts and
+subadditivity. The past of the second process determines its entire
+trajectory almost surely. Thus the current count retains its full
+entropy given that trajectory and the past counts. Iterating proves
+independence. Remove the truncations and refine the quantizations.
+\end{proof}
+
+\section{Multiplication and division by primes}\label{primeops}
+Define
+\[
+  T_A f(n)=-\E_{p\in A}f(pn),\qquad
+  S_A f(n)=-\frac1{Z_{A,X}}\sum_{\substack{p\in A\\p\mid n}} f(n/p).
+\]
+These are adjoint by substitution with the weight $\mu_X$. The
+minus signs are chosen so that multiplication preserves $\lambda$.
+If $f$ has position support in $I$, their supports lie in
+$I-[\alpha,\beta]$ and $I+[\alpha,\beta]$, respectively. All
+substitutions below can be made inside a single larger bounded
+position interval containing the finitely many translates in use.
+
+\begin{lemma}[Independent prime variables]\label{joint}
+For a fixed list $\mathbf A=(A_1,\ldots,A_j)$ let $p_i\in A_i$
+be sampled independently and $Q=\prod_i p_i$. The map
+\[
+           f\longmapsto (-1)^j f(Qn)
+\]
+is an isometry on $\W_s$ into the joint limiting $L^2$ space of
+$n,p_1,\ldots,p_j$. In particular the fully averaged operator
+$T_{\mathbf A}$ is a contraction. Moreover on $\W_s$,
+\begin{equation}\label{second}
+       \|S_A f\|_2^2=Z_A^{-1}\|f\|_2^2+\|T_A f\|_2^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Begin with bounded inputs of bounded position support. Refine
+overlapping bands into disjoint cells and condition on the cell of each
+prime. Repeated prime labels have probability $o(1)$. For distinct
+labels substitution $l=Qn$ gives the squared norm as the limiting
+integral in $l$ of
+\begin{equation}\label{factorial}
+      |f(l)|^2\prod_C\frac{(N_C(l))_{j_C}}{Z_{C,X}^{j_C}},
+        \qquad (z)_i=z(z-1)\cdots(z-i+1),
+\end{equation}
+where $j_C$ labels lie in cell $C$ and $(z)_0=1$. By
+Lemma~\ref{poisson} the product weight is independent of $f$ and
+has limiting mean one. For \eqref{second} expand the square,
+putting $n=pl$ on the diagonal and $n=pql$ off the diagonal.
+The latter gives the square of $T_A f$ up to a repeated-prime error
+$O_f(\sum_{p\in A}p^{-2})$. Extend by density.
+\end{proof}
+
+We stress a convention about composition. A list may always be
+permuted. An inner average can be performed first if it lands in
+a positive-scale space on which the remaining operator acts.
+For bounded representatives this is literal substitution. Indeed
+the second moment of the weight in \eqref{factorial} is bounded, so
+a uniformly bounded error tending to zero in $L^2$ remains negligible
+in joint mean square. For general inputs we use the rule whenever
+the inner map sends a whole $\W_v$ containing the input into such
+a space. Approximate there by bounded tests and apply contraction.
+No boundedness on the ambient $\HH$ is presumed.
+
+\subsection{Sampling the grid}
+We need the following uniform statement, proved in
+Appendix~\ref{sampling}. It permits primes larger than the square
+root of the side length.
+\begin{lemma}[Prime grids]\label{grid}
+Let $P\to\infty$ and $P=o(R)$. Take a polynomial nilsequence of
+bounded complexity and degree on an integer box of side $R$ in fixed
+dimension. For each $\eps>0$ all but $o(\pi(2P)-\pi(P))$ primes
+$P<p\le2P$ have the following property. The mean on every residue
+grid $x\equiv a\bmod p$ differs from the full mean by at most $\eps$.
+One may impose boundedly many linear cuts, using the counts before
+cutting as denominators. The exceptional proportion is uniform in
+the sequence, which is fixed before sampling $p$.
+\end{lemma}
+
+For $J/p=\{n:pn\in J\}$ the consequence we use is
+\begin{equation}\label{sample}
+ \lim_X\E_{p\in A}\sum_{J\text{ at }s}\mu_X(J)
+ \left|\|f(p\,\cdot)\|_{U^r(J/p)}^m-\|f\|_{U^r(J)}^m\right|=0
+ \quad (\beta<v\le s,\ f\in\W_v)
+\end{equation}
+for bounded $f$ of bounded position support. For a generator,
+divide the $r+1$ cube variables into boxes of side $\lfloor L^v\rfloor$.
+Each vertex meets $O_r(1)$ input tiles on a box. After linear cuts
+the product is a bounded-complexity polynomial nilsequence. The
+restricted cube requires all $r+1$ variables divisible by $p$.
+Apply Lemma~\ref{grid} on each box, averaging in each dyadic prime
+band. The total uncut volume is $O_r(|J|^{r+1})$, and after
+rescaling both cube counts have the same limiting volume factor.
+The incomplete dyadic bands at the two ends have reciprocal mass $o(1)$.
+
+For an approximation error $e$ the average restricted vertex cost is
+bounded, up to a fixed factor, by the limiting integral of
+$|e|N_A/Z_A$. Indeed a uniformly chosen multiple on $J$ has relative
+density $(1+o(1))p\one_{p\mid n}$. Apply Cauchy--Schwarz and the
+bounded count moments. This passage to general representatives
+uses $Z_A>0$. On a single dyadic prime band the sampling argument
+above is used only for actual generators.
+
+\begin{lemma}[Change of scale]\label{move}
+For $A=(\alpha,\beta]$ one has
+\begin{align}
+ T_A\W_v&\subset\W_u &&(0<u<v-\beta),\label{lower}\\
+ T_A f&\perp\W_u &&(f\in\W_v,\ f\perp\W_s,\ \beta<v<s,\ u>s-\alpha).
+ \label{upper}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{lower}, each dilation of a generator restricts to a test
+on the smaller tiles except at negligible boundary crossings.
+Average $M$ independent samples to approximate the prime average
+with mean square error $O_f(1/M)$. Choose a realization and use closure.
+
+For \eqref{upper} start with bounded $f$ of bounded position support.
+Test against a generator of $\W_u$. Group the pairing by the
+intervals $J/p$ for tiles $J$ at $s$. Each has harmonic mass
+$(1+o(1))\mu_X(J)$ and length at most $(1+o(1))L^{s-\alpha}$.
+Thus crossings of the test boundaries cost $o(1)$. On all remaining
+intervals apply \eqref{direct}, since the restricted moments vanish
+in mean by \eqref{sample} and \eqref{null}. For general $f$ approximate
+in $\W_v$ and subtract $P_s$ of the approximants.
+\end{proof}
+
+\subsection{A mixed inner product}
+The next identity is the reason for using a whole cube of variables
+in the sampling lemma. It removes the part of a divisor sum that
+cannot be predicted on a tile.
+\begin{lemma}\label{mixed}
+Let $C=(c,c']$ and $E=(e,e']$ be disjoint bands. If
+$w>mc'+e'$, $F\in\W_w$, and $G\in\W_v$ with $v>w-e$, then
+\begin{equation}\label{mixed-e}
+ \langle P_w S_C F,S_E G\rangle
+ =\langle S_C F,S_E G\rangle=\langle T_E F,T_C G\rangle .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The last equality follows by putting $n=pql$, $p\in C$, $q\in E$.
+By \eqref{second} it suffices to prove the first for generators of
+bounded position support. Normalize them to be one-bounded.
+
+Fix a bounded interval $I$ containing $\supp_u F+[c,c']$ in its
+interior. Approximate $P_wS_C F$ within $\tau$ in $L^m$ by a
+scaled test $u$ supported there up to boundary tiles. Indeed
+$|S_C F|\le N_C/Z_{C,X}$ and
+$P_w(\one_I N_C/Z_C)=\one_I$ by Lemma~\ref{poisson}. For $h=S_C F-u$,
+\[
+                         \U_w(h)\ll_r\tau .
+\]
+Indeed truncate $S_C F$, apply $1-P_w$ and use \eqref{null}.
+Convergence in $L^m$ follows by the count moments and conditional
+Jensen. Choose $u$ uniformly bounded as $\tau$ varies.
+
+We claim that the sampling conclusion in \eqref{sample} still holds
+for this $h$ on $w$-tiles, with primes $q\in E$. Expand the cube
+product, choosing $u$ or a divisor term at each vertex. For one
+assignment of the primes from $C$, let $l$ be the product of the
+distinct assigned primes. The admissible residue vectors in the
+$r+1$ cube variables modulo $l$ have fraction at most $1/l$.
+Every distinct prime imposes at least one condition with coefficient
+one on the origin.
+
+On each such vector reindex the variables. A divided vertex is now
+an integral affine form and meets at most two input tiles, with
+additional position cutoffs if needed. The integrand is a polynomial
+nilsequence with boundedly many linear cuts. The new box has side
+comparable to $L^w/l$ up to rounding, and
+\[
+                l\le L^{mc'},\qquad L^{e'}=o(L^w/l).
+\]
+Divisibility of all variables by $q$ specifies one grid since $q\nmid l$.
+Apply Lemma~\ref{grid} after fixing the assignment and residue vector.
+Summing the absolute errors over admissible vectors costs $o(1/l)$
+in prime mean, uniformly in the tile and assignment. The two cube
+normalizations agree after rescaling as in \eqref{sample}. Finally
+$\sum 1/l=O_{C,m}(1)$ over assignments by grouping repeated primes
+and using $\sum_{p\in C}1/p=O_C(1)$ once per group.
+
+By substitution the pairing with $S_E G$ tests $h(q\,\cdot)$ against
+$G$ on $J/q$. Crossings have negligible mass by $v>w-e$. The mean
+restricted square is bounded by a constant times the limiting integral
+of $N_E|h|^2$, uniformly in $\tau$, by the same multiple count as
+before. Cauchy--Schwarz handles the discarded intervals.
+On the others \eqref{direct} and the preceding sampling estimate give
+\[
+                 |\langle h,S_E G\rangle|
+                       \ll_{C,E,F,G}\eps+C_{\eps,F,G,C,E}\tau .
+\]
+Let $\tau\downarrow0$, then $\eps\downarrow0$. This proves the first
+equality.
+\end{proof}
+
+
+\section{Lifting a test to longer intervals}\label{lift}
+Fix rational $0<b<1/10$. On $\W_b$ put
+\[
+            U_D=(P_bT_D|_{\W_b})^*=P_b S_D|_{\W_b}.
+\]
+This is a contraction by Lemma~\ref{joint}. We will use small bands
+$D=(\alpha,\beta]$ with $\beta<b/(100m)$. By duality,
+\begin{equation}\label{raise}
+             U_D\W_{s-}\subset\W_{(s+\alpha)-}\qquad(s>b).
+\end{equation}
+Indeed test against $\W_b\ominus\W_v$ for $b<v<s+\alpha$ and
+use \eqref{upper} with a target exponent strictly below $s$.
+
+\begin{lemma}\label{norm}
+For a small band $D$ and every $f\in\W_b$,
+\begin{equation}\label{norm-e}
+              \|U_D f\|_2=\|T_D f\|_2 .
+\end{equation}
+In particular the operator on the right is taken before projection.
+\end{lemma}
+\begin{proof}
+Partition $D$ into $l$ bands of equal limiting reciprocal mass.
+For two different parts $C,E$, Lemma~\ref{mixed} at $w=v=b$ gives
+\[
+     \langle U_C f,U_E f\rangle=\langle T_E f,T_C f\rangle .
+\]
+Thus the difference of the squared norms in \eqref{norm-e} equals
+$l^{-2}\sum_C(\|U_C f\|_2^2-\|T_C f\|_2^2)$. Its modulus is at
+most $\|f\|_2^2/l$ by contraction. Let $l\to\infty$.
+\end{proof}
+
+\subsection{Fixing one exponent}
+A band of positive width moves the exponent by an interval of possible
+amounts. To iterate the lift we first select a single exponent $y$.
+Work in the separable closed subspace $\mathcal K\subset\W_b$ generated
+by $P_{s-}(\lambda\one_I)$ for rational $s>b$ and rational bounded
+intervals $I$, closing under finite words in the following countable
+family and taking the closed linear span.
+\[
+  P_v\ (v>b\text{ rational}),\qquad \one_I,\qquad
+  U_A,\ U_A^*\quad (A\text{ with rational endpoints}).
+\]
+It is invariant under all $P_{s-}$, $s>b$, by strong limits and
+under all position cutoffs. All subsequent operator limits are
+on $\mathcal K$.
+
+For each dyadic interval $D_i=(2^{-i-1},2^{-i}]$ contained in the
+small range, subdivide repeatedly into halves of equal length.
+For almost every $y\in D_i$, along a common subsequence of subdivision
+levels with cells $D$ containing $y$, we have strong limits
+\begin{equation}\label{point}
+           U_D\longrightarrow U_y,\qquad U_D^*\longrightarrow U_y^*.
+\end{equation}
+Indeed for any vector the step functions of $y$ form bounded
+$L^2$ martingales with values in $\mathcal K$ for the measure $dy/y$,
+by additivity of $Z_D U_D$ and its adjoint. Orthogonality of their
+differences gives $L^2$ convergence. Extract a subsequence with
+pointwise convergence on a countable dense set and use contraction.
+The limits are adjoints by pairing, and their averages recover the
+operators on $D_i$.
+
+Fix such a $y$ and put $U=U_y$, $M=U^*U$. Equations
+\eqref{lower} and \eqref{raise} give, on intersecting the indicated
+spaces with $\mathcal K$,
+\begin{equation}\label{pointmove}
+ U\W_{s-}\subset\W_{(s+y)-}\ (s>b),\qquad
+ U^*\W_{s-}\subset\W_{(s-y)-}\ (s>b+y).
+\end{equation}
+Take target exponents strictly below the displayed endpoints before
+passing to the limit. Likewise $U$ and $U^*$ translate position
+support by $y$ and $-y$. Thus $M$ preserves every $\W_{s-}$ above
+$b$ and commutes with the corresponding projections and with
+position cutoffs.
+
+If $f\in\W_{s-}\cap\mathcal K$ for $s>b+y$, then $T_D f\in\W_b$
+for all sufficiently small cells about $y$. Polarizing
+\eqref{norm-e} against any $g\in\mathcal K$ gives
+\[
+ \langle U_D f,U_D g\rangle
+ =\langle T_D f,T_D g\rangle
+ =\langle U_D^* f,U_D^*g\rangle .
+\]
+Consequently $Mf=UU^* f$ there. Applying this identity to $Uf$
+shows that $MUf=UMf$ for $f\in\W_{s-}\cap\mathcal K$, $s>b$.
+By polynomial approximation and strong limits the same commutation
+holds for the spectral projections of $M$ on these spaces.
+
+\subsection{Constructing the lifts}
+For compactly supported vectors in position write
+$\LL(f)=\langle\lambda,f\rangle$, restricting $\lambda$ to any
+bounded interval containing the support. On $I$ this functional has
+norm $\sqrt{|I|}$. We shall use sequences $(f_j)_{j\ge0}$ satisfying
+for some $s>5b$, bounded interval $I$ and constant $C$,
+\begin{equation}\label{coherent}
+ \begin{split}
+  f_j&\in\mathcal K\cap\W_{(s+jy)-},\qquad \supp_u f_j\subset I+jy,\\
+  U^* f_{j+1}&=f_j,\qquad \|f_j\|_2^2\le C(4/3)^j .
+ \end{split}
+\end{equation}
+We call such a sequence a lift of $f_0$. Finite sums are allowed
+by enlarging $I$ and decreasing $s$ if necessary.
+
+\begin{lemma}\label{exists}
+If \eqref{goal} fails, there are a rational $b$, a regular $y$ as
+above, and a lift with $\LL(f_0)>0$.
+\end{lemma}
+\begin{proof}
+By nesting and approximation of endpoints choose rational $s>5b$
+and rational $I$ with $h=P_{s-}(\lambda\one_I)\ne0$. We have
+$\LL(h)=\|h\|_2^2$. For the disjoint $D_i$ used in \eqref{point},
+substitution and $\lambda(pn)=-\lambda(n)$ give
+\[
+ \LL(T_{D_i}h)-\LL(h)
+   =\langle\lambda h,N_{D_i}/\log 2-1\rangle \longrightarrow0 .
+\]
+The convergence follows by Bessel's inequality since the centered
+counts on $I$ are orthogonal with equal variance by
+Lemma~\ref{poisson}. The vector $h$ is bounded and supported on $I$.
+Restricting the first pairing to $I$ costs $O(2^{-i/2}\|h\|_2)$
+by the support bound. For large $i$, $T_{D_i}h$ belongs to
+$\W_{s-2^{1-i}}$ by \eqref{lower}. Since
+$P_{s-2^{1-i}}(\lambda\one_I)\to h$, we get
+$\langle h,T_{D_i}h\rangle\to\|h\|_2^2$. Hence $U_{D_i}h\to h$
+by adjointness and contraction.
+
+Select regular $y_i\in D_i$ with $\|U_{y_i}h\|_2\to\|h\|_2$
+using the averages in \eqref{point}. Write $M_i=U_{y_i}^*U_{y_i}$.
+The projections $h_i=\one_{[3/4,1]}(M_i)h$ satisfy
+\[
+       \tfrac14\|h-h_i\|_2^2\le
+                \langle(1-M_i)h,h\rangle\longrightarrow0.
+\]
+Each stays in $\W_{s-}$ and on $I$. Fix $i$ with $\LL(h_i)>0$
+and take $y=y_i$. On this spectral range the inverse of $M$ is
+bounded. Set
+\[
+                   f_j=U^j M^{-j}h_i .
+\]
+Using \eqref{pointmove} and commutation gives $U^*f_{j+1}=f_j$
+and $\|f_j\|_2^2=\langle h_i,M^{-j}h_i\rangle\le(4/3)^j\|h_i\|_2^2$.
+These are the asserted lifts.
+\end{proof}
+
+\subsection{Division by a larger prime}
+Fix $b,y$ from now on. Call a rational band $A=(\alpha,\beta]$
+large if $\alpha>1$, and narrow if also $\beta-\alpha\le b$.
+For narrow $A$ put
+\[
+              B_A f=P_{\beta+2b} S_A f\qquad(f\in\W_b).
+\]
+It is a contraction by duality, preserves $\mathcal K$ since it
+equals $P_{\beta+2b}U_A$, and, as in \eqref{raise},
+\begin{equation}\label{BA}
+                 B_A\W_{v-}\subset\W_{(v+\alpha)-}\qquad(v>5b).
+\end{equation}
+Indeed test against $\W_{\beta+2b}\ominus\W_w$ with
+$\beta+2b<w<v+\alpha$ and use \eqref{upper}. For general large
+$A$, average over a finite partition into narrow rational pieces,
+with weights $Z_{\rm piece}/Z_A$. On $\W_{v-}$, $v>5b$, this is
+independent of the partition. For a refinement of a narrow band,
+\eqref{BA} places every output in $\W_{\beta+2b}$, so a common
+projection works. Formula \eqref{BA} holds for the resulting average.
+
+\begin{lemma}\label{commute}
+If $(f_j)$ is a lift, then $(B_A f_j)$ is a lift.
+For any two large bands $A,E$, one has
+\begin{equation}\label{commute-e}
+                   T_E B_A F=B_A T_E F
+\end{equation}
+for $F\in\W_v$ with $v$ sufficiently large depending on $A,E,b$.
+\end{lemma}
+\begin{proof}
+For the first assertion take narrow $A$ and a small cell $D$
+shrinking to $y$. Put $w=\beta+2b$. For $f\in\W_{s-}$ with $s>5b$
+and $g\in\W_w$, Lemma~\ref{mixed} with $C=D$, $E=A$ gives
+\[
+ \langle T_D B_A f,g\rangle
+   =\langle S_A f,P_w S_D g\rangle
+   =\langle T_D f,T_A g\rangle
+   =\langle B_A T_D f,g\rangle .
+\]
+Here $m\sup D<b/100$ and $w-\alpha\le3b$. The left output belongs to $\W_w$ by \eqref{lower} and \eqref{BA},
+and the right one by definition of $B_A$. Pass to \eqref{point}
+on $\mathcal K$ to obtain $U^*B_A f=B_A U^*f$. Apply this with
+$f=f_{j+1}$, so both $f$ and $U^*f=f_j$ are above the cut $5b$.
+The other requirements
+in \eqref{coherent} follow from \eqref{BA}, contraction and support.
+Sum over narrow pieces.
+
+For the second assertion take $w>m\beta+\sup E+2$ and then
+$v$ sufficiently large. For disjoint narrow $A,E$ and $g\in\W_w$,
+\[
+ \langle T_E B_A F,g\rangle
+   =\langle P_w S_A F,S_E g\rangle
+   =\langle T_E F,T_A g\rangle
+   =\langle B_A T_E F,g\rangle .
+\]
+The common projection is allowed by \eqref{BA} because $B_A F$
+belongs to $\W_w$. Both outputs lie there too. These choices are
+uniform for subbands, for instance $v>w+\sup E+2$ suffices.
+For overlapping bands refine both using a common partition into
+narrow pieces. The only remaining terms come from the same piece
+$C$ on both sides. Their total norm is at most
+$2\|F\|_2\sum_C Z_C^2/(Z_A Z_E)$ by contraction. It tends to zero
+under refinement. This also proves the assertion for broad bands.
+\end{proof}
+
+
+\section{Recovering an identity at the original length}\label{backward}
+For a finite family of lifts $(f_{i,j})_{j\ge0}$ and fixed lists
+$\mathbf A_i$ of large bands, form the sequence
+\begin{equation}\label{products}
+             g_j=\sum_i T_{\mathbf A_i} f_{i,j}.
+\end{equation}
+The empty list gives the identity. For any prescribed exponent $v$,
+all $g_j$ with $j$ sufficiently large belong to $\W_v\cap\mathcal K$
+by \eqref{lower}, since every intermediate output may then be
+projected to $\W_b$ without change. In contrast, $g_0$ may lie
+outside every positive-scale space. This is the problem in applying
+\eqref{commute-e} at the original length.
+
+\begin{prop}[Backward uniqueness]\label{back}
+For two sequences of the form \eqref{products}, if
+$\langle g_j,h_j\rangle=0$ for all sufficiently large $j$, then
+$\langle g_0,h_0\rangle=0$. The same holds for finite sums or
+differences of such pairings.
+\end{prop}
+\begin{proof}
+We can take finite orthogonal direct sums, inserting signs on one
+side, so consider a single pairing. Fix $J$ large enough that for
+$j\ge J$ the outputs are in $\W_{b+2y}$ and all intermediate
+averages are in $\W_b$ with strict margins. For a cell $D$ tending
+to $y$ as in \eqref{point}, sample $j$ independent primes in $D$
+and put
+\[
+          X_j=(-1)^j g_j(p_1\cdots p_j n),\qquad
+          Y_j=(-1)^j h_j(p_1\cdots p_j n)
+\]
+using the joint isometry of Lemma~\ref{joint}. The limit in $X$
+has already been taken at each fixed cell. We have
+\[
+  \langle X_j,Y_j\rangle=\langle g_j,h_j\rangle,\qquad
+  \|X_j\|^2+\|Y_j\|^2\le C(4/3)^j .
+\]
+Let $E_i$ average just the $i$th prime with the origin held fixed.
+These commuting orthogonal projections are defined on the finite
+product spaces before passing to the limit. Identify a vector using
+fewer primes with its isometric copy ignoring the extra ones.
+
+\lead{Deleting labels}
+For fixed $j\ge J$, as the cells shrink,
+\begin{equation}\label{delete}
+  \|E_{j+1} X_{j+1}-X_j\|\longrightarrow0,\qquad
+  E_1\cdots E_j X_j\longrightarrow g_0 .
+\end{equation}
+The first norm equals $\|T_D g_{j+1}-g_j\|_2$ by the joint
+isometry, valid here because both terms lie in $\W_b$. Reorder each product
+to apply $T_D$ first. By \eqref{lower}, \eqref{point} and
+\eqref{coherent}, $T_D f_{i,l}\to f_{i,l-1}$ in $\W_b$ for every
+fixed $l\ge1$. For the second statement the fully averaged expression
+is $\sum_i T_{\mathbf A_i,D,\ldots,D} f_{i,j}$. Apply the $D$-averages
+first, replacing one term at a time. The error is at most
+\[
+              \sum_i\sum_{l=1}^j\|T_D f_{i,l}-f_{i,l-1}\|_2=o(1)
+\]
+because the remaining list acts contractively on $\W_b$. No
+intermediate product at a short length has to be projected. The same
+relations hold for $Y_j$.
+
+\lead{The binomial transform}
+For $S\subset[j]$ the $2^j$ projections
+\[
+          H_S=\prod_{i\in S}(1-E_i)\prod_{i\notin S}E_i
+\]
+are mutually orthogonal and sum to the identity. By symmetry
+$\langle H_S X_j,H_S Y_j\rangle$ depends only on $j$ and $l=|S|$.
+Extract a common subsequence of cells along which all these bounded
+scalars and their two squared-norm analogues converge. For each $l$
+the limit is independent of $j\ge\max(J,l)$. Indeed at level $j+1$
+choose $S$ among the first $j$ coordinates. The extra projection
+$E_{j+1}$ averages out the last prime, so \eqref{delete} applies.
+Write $w_l,a_l,b_l$ for the cross and square limits. In particular
+$w_0=\langle g_0,h_0\rangle$. Increasing $J$ if needed, we have
+\begin{equation}\label{bin}
+  \sum_{l=0}^j\binom jl w_l=0,\qquad
+  \sum_{l=0}^j\binom jl(a_l+b_l)\le C(4/3)^j
+  \qquad(j\ge J).
+\end{equation}
+Here $a_l,b_l\ge0$ and $w_l^2\le a_l b_l$.
+
+Take $j=2l$. Since $\binom{2l}l\ge2^l$, we get
+$a_l+b_l\le C(8/9)^l$ for large $l$. In particular $w_l\to0$.
+A null sequence whose binomial transform eventually vanishes is zero.
+Indeed induct on the starting index $J$. For $J=0$ use triangularity.
+Otherwise the transform of $v_l=w_l+w_{l+1}$ is the shifted transform
+of $w_l$ by Pascal's formula. By induction $v_l=0$, so $|w_l|$ is
+constant and tends to zero. This proves $w_0=0$.
+
+The last step from \eqref{bin} is the theorem
+\code{backward\_orthogonality} in \code{Backward.lean}.
+\end{proof}
+
+\subsection{Adjoints on products}
+Let $\mathcal F$ be the span of the initial terms in \eqref{products}.
+For a large $A$ define two operations first on expressions,
+\begin{equation}\label{formal}
+  \mathsf T_A g_0=\sum_i T_{A,\mathbf A_i} f_{i,0},
+   \qquad
+  \mathsf B_A g_0=\sum_i T_{\mathbf A_i} B_A f_{i,0}.
+\end{equation}
+The second expression uses the lifts in Lemma~\ref{commute}.
+The first operation prepends a prime variable, even when direct
+substitution on the output has no known norm bound.
+
+\begin{lemma}\label{adj}
+The operations \eqref{formal} give commuting adjoint contractions
+on $\mathcal F$. In particular $\mathsf T_E$ commutes with
+$\mathsf B_A$ for all large $A,E$.
+\end{lemma}
+\begin{proof}
+At high enough levels $j$, the same two operations give $T_A g_j$
+and $B_A g_j$. For the latter commute $B_A$ past the fixed list by
+\eqref{commute-e}, choosing the initial exponent large enough for
+all intermediate terms. Given another expression for $h_0$ with
+sequence $h_j$, we have at these levels
+\[
+            \langle T_A g_j,h_j\rangle=\langle g_j,B_A h_j\rangle
+\]
+by substitution, since $g_j$ lies in the range of every projection
+defining $B_A$. Proposition~\ref{back} applied to the difference gives
+$\langle\mathsf T_Ag_0,h_0\rangle=\langle g_0,\mathsf B_A h_0\rangle$.
+An expression representing zero thus maps to a vector orthogonal to all
+of $\mathcal F$, including itself, under either operation. They
+are well defined. The $\mathsf T$ operators commute by symmetry of
+the prime variables, hence so do their adjoints. A $\mathsf T$
+commutes with a $\mathsf B$ directly by \eqref{formal}.
+
+For $C=\mathsf B_A\mathsf T_A$ and a fixed expression for $g=g_0$
+we have
+\[
+           \|C^l g\|_2\le\sum_i\|f_{i,0}\|_2\qquad(l\ge1).
+\]
+Indeed $C^l$ adds $l$ prime labels and applies $B_A^l$ to each input.
+Use Lemma~\ref{joint} and contraction of $B_A$ on the inputs.
+As $C$ is symmetric, repeated Cauchy--Schwarz gives
+\[
+     \|Cg\|_2\le\|g\|_2^{1-2^{-j}}\|C^{2^j}g\|_2^{2^{-j}}.
+\]
+Letting $j\to\infty$ gives $\|Cg\|_2\le\|g\|_2$, whence
+$\|\mathsf T_Ag\|_2^2=\langle g,Cg\rangle\le\|g\|_2^2$.
+Duality gives the other contraction.
+\end{proof}
+
+\section{Returning to the Liouville correlation}\label{return}
+Suppose \eqref{goal} fails and choose a lift of $h=f_0$ as in
+Lemma~\ref{exists}. We want to show that $\LL(B_Ah)$ stays
+nonzero along some bands tending to infinity. The difficulty is
+that $\lambda$ does not have finite norm on the entire position
+axis. We give a norm on $\mathcal F$ in which pairing with $\lambda$
+is bounded.
+
+\subsection{A bounded functional}
+For $R=3^j$ let $E_R=(R,2R]$. Use a second nonprincipal ultralimit
+in $j$ to define
+\begin{equation}\label{sharp}
+       \langle g,f\rangle_\#=\lim_{j\to\mathcal U}
+                  R\langle\mathsf T_{E_R}g,\mathsf T_{E_R}f\rangle .
+\end{equation}
+For one term $g=T_{\mathbf A}v$ of \eqref{products} with $v$
+supported on $I$ we have
+\begin{equation}\label{spread}
+        \|\mathsf T_{E_R}g\|_2^2\ll_I R^{-1}\|v\|_2^2 .
+\end{equation}
+Indeed fix the origin and all labels except the new one. Its exponent
+must lie in an interval of length $|I|$, of probability $O_I(1/R)$
+in the limit by Mertens' theorem, uniformly in the location by a
+fixed mesh for each $R$. Apply Cauchy--Schwarz in that prime and
+then Lemma~\ref{joint}. This bound for the raw average
+$T_{E_R,\mathbf A}v$ holds for any input in $\W_b$ on $I$, so
+bounded approximants on the same support need not themselves admit lifts. This proves finiteness in \eqref{sharp}. By
+Lemma~\ref{adj} and commutation with $\mathsf T_{E_R}$ the operators
+$\mathsf T_A,\mathsf B_A$ are again adjoint contractions after quotient
+by the null space and completion.
+
+For each $g\in\mathcal F$ we have the ordinary limit
+\begin{equation}\label{local-bessel}
+                 \LL(\mathsf T_{E_R}g)\longrightarrow\LL(g).
+\end{equation}
+Indeed for one term as above with $v$ bounded, the difference by
+substitution is
+\[
+   \langle\lambda v,\, H_{\mathbf A}(N_{E_R}/\log 2-1)\rangle .
+\]
+Here $H_{\mathbf A}$ is the product weight in \eqref{factorial}
+averaged over the choices of cells. The signs cancel by complete
+multiplicativity. For large $R$ the band $E_R$ is disjoint from the
+fixed list. Thus on $I$ the weights in this pairing are orthogonal
+as $R$ varies and have bounded norms by Lemma~\ref{poisson}. Apply
+Bessel. For general $v$, approximate as in \eqref{spread}. The
+output support has length $R+O(1)$, so the loss in pairing with
+$\lambda$ is cancelled by the norm saving in \eqref{spread}.
+
+For a finite sum the output supports still lie in one interval of
+length $R+O_g(1)$. Cauchy--Schwarz and \eqref{local-bessel} therefore
+give $|\LL(g)|\le\|g\|_\#$. Let $\xi$ represent this functional
+in the completed space. Equation~\eqref{local-bessel} implies
+$\mathsf B_{E_R}\xi\rightharpoonup\xi$ by density. Since these
+operators and their adjoints are contractions, pairing with $\xi$
+also gives $\mathsf T_{E_R}\xi\to\xi$ strongly. Hence
+\begin{equation}\label{upward}
+   \LL(B_{E_R}h)=\langle\mathsf T_{E_R}\xi,h\rangle_\#
+                    \longrightarrow\LL(h)>0 .
+\end{equation}
+
+\subsection{Using the short-interval estimate}
+Partition $E_R$ into narrow bands. It suffices to prove
+$\LL(B_Ah)\to0$ along every sequence of narrow bands
+$A=(\alpha,\beta]$ with $\alpha\to\infty$, since $B_{E_R}$ is
+their weighted average. Write $I$ for the position support interval
+of $h$, $J=I+[\alpha,\beta]$, $w=\beta+2b$ and
+$v=P_w(\lambda\one_J)$. Then
+\begin{equation}\label{last}
+           \LL(B_A h)=\langle T_Av,h\rangle .
+\end{equation}
+We have $|v|\le1$, $\|v\|_2^2\le |I|+b$, and
+$\U_w(v)=\U_w(\lambda\one_J)$ by \eqref{null} and the triangle
+inequality.
+
+We claim $\U_w(\lambda\one_J)\to0$. Otherwise choose successively
+larger $X$ witnessing a fixed lower bound along the sequence of
+bands, with $(1+\alpha+w)\log L=o(\sqrt L)$. This is possible
+since the limit in $X$ comes first for each fixed band. A positive
+amount of harmonic mass in the normalization $\mu_X$ lies on tiles
+of length $H=\lfloor L^w\rfloor$ with cube moment bounded below.
+The two boundary tiles cost $o(1)$. Moving the start of a full tile by at most $\theta H$ changes the moment
+for $\lambda$ by $O_r(\theta+1/H)$ by counting boundary cubes.
+Thus for small fixed $\theta$ the sliding starts with norm bounded
+below still have positive mass. Splitting the position interval
+into dyadic pieces gives one $[Y,2Y)$ on which a positive proportion
+of all starts have this property. But $\log Y\sim\log X$ and
+$\log H\sim w\log\log X$, contradicting \eqref{L}.
+
+Finally apply \eqref{sample} at exponent $w$ to $v\in\W_w$.
+The reciprocal mass of $A$ may tend to zero along the bands but
+is fixed and positive at this step. For tiles $Q$ at $w$ the
+lengths $|Q/p|$ range from $L^{2b}$ to $L^{3b}$ up to rounding.
+Approximate $h$ by a single fixed test up to scaling on $L^{4b}$-tiles,
+possible by \eqref{coherent}. Crossing errors vanish. On the
+remaining intervals \eqref{direct} makes \eqref{last} tend to zero
+for this test, since the mean restricted cube moment tends to zero.
+The approximation error is uniformly small by Lemma~\ref{joint}
+and the bound on $\|v\|_2$. This contradicts \eqref{upward} and
+proves \eqref{goal}, completing Proposition~\ref{transfer}.
+\hfill$\square$
+
+
+\section{Consequences}\label{consequences}
+One consequence concerns the binary expansion of
+$\sum_{n\ge1}2^{-n}d_n$, where $d_n=(1-\lambda(n))/2$.
+Under Dirichlet GRH, for every $v\in\{0,1\}^k$, the indicator
+expansion in Section~\ref{intro} gives
+\[
+ \lim_{X\to\infty}\frac{1}{\log X}
+ \sum_{\substack{n\le X\\(d_n,\ldots,d_{n+k-1})=v}}\frac1n=2^{-k}.
+\]
+This conclusion concerns logarithmic frequencies. Ordinary normality
+requires the corresponding unweighted frequencies.
+
+The next consequences retain the hypothesis and the window
+range of Theorem~\ref{main}. We give the details to specify the
+uniformity in $\omega$. See also \cite[Theorem 1.8 and Remark 1.9]{equiv}.
+
+\begin{cor}\label{deterministic}
+Let $a(n)=F(T^n z)$ for a continuous map $T$ of a compact metric
+space of zero topological entropy, a point $z$ and a continuous
+complex function $F$. For every nonempty fixed set of distinct shifts,
+\[
+ \frac1{\log\omega}\sum_{X/\omega<n\le X}
+       \frac{a(n)}n\prod_i\lambda(n+h_i)=o(1).
+\]
+One may replace the product by $\prod_i\mu(n+h_i)^{e_i}$ for
+positive integer exponents with at least one odd $e_i$, where $\mu$
+denotes the M\"obius function. In particular this gives logarithmic
+Sarnak for $\mu$.
+\end{cor}
+\begin{proof}
+Any weak limit of the joint harmonic laws of the shifted sign sequence
+and $T^n z$ is stationary, since translation by one costs
+$O(1/\log\omega)$. The sign law is fair Bernoulli by expansion of
+the indicators as in Section~\ref{intro}. The second marginal has
+entropy zero by the variational principle. The independence argument
+in Lemma~\ref{poisson}, applied to finite partitions of the second
+system and their stationary two-sided extensions, gives independence.
+Approximate $F$ by simple functions in the limiting law.
+
+For the second assertion use $\mu=\lambda\mu^2$. The indicator
+$\mu^2$ is approximated by the periodic indicator excluding $p^2$
+for $p\le B$. On any sufficiently large $[Y,2Y]$ the error proportion
+at a fixed shift is $\ll_h\sum_{B<p\le\sqrt{3Y}}(p^{-2}+Y^{-1})
+\ll_h B^{-1}+Y^{-1/2}$. Summing dyadically gives normalized error
+$O_h(B^{-1}+1/\log\omega)$. Periodic factors are allowed by adjoining
+a finite cycle. Apply the first assertion at the odd sites and let
+$B\to\infty$.
+\end{proof}
+
+\begin{cor}[Affine forms]\label{affine}
+Equation~\eqref{result} holds with $n+h_i$ replaced by $a_i n+b_i$
+for fixed integers $a_i>0,b_i$ satisfying $a_i b_j\ne a_j b_i$
+whenever $i\ne j$.
+\end{cor}
+\begin{proof}
+Take $M$ a common multiple of the $a_i$. At $l=Mn$,
+\[
+   \lambda(l+Mb_i/a_i)=\lambda(M/a_i)\lambda(a_i n+b_i)
+\]
+apart from finitely many initial terms. The new shifts are distinct.
+Use Corollary~\ref{deterministic} with weight $M\one_{M\mid l}$,
+upper endpoint $MX$ and the same $\omega$. The exponent $c/2$ suffices
+at the new endpoint for large $X$.
+\end{proof}
+
+
+\appendix
+\section{Proof of the prime grid lemma}\label{sampling}
+We prove Lemma~\ref{grid}. The key point is that a large set of
+exceptional primes forces a horizontal character on the original
+box, even when $R/P$ tends to infinity very slowly.
+
+\lead{A scalar fact}
+Write $\nt{x}$ for distance to the nearest integer.
+Suppose, for fixed $j\ge1$, a positive proportion of the primes in the
+band satisfy
+\begin{equation}\label{scalar-e}
+                      \nt{p^j\theta}\le C(P/R)^j .
+\end{equation}
+We claim $\nt{\theta}\ll R^{-j}$. The real number $\theta$ can depend
+on the scale. Approximate a fixed continuous nonnegative bump equal to one near zero on
+$\R/\Z$ by a trigonometric polynomial. Choose the integral of the bump
+smaller than half the specified proportion. Thus for some bounded
+nonzero $l$ the prime mean of $e(l\theta p^j)$ is bounded away from
+zero, where $e(x)=\exp(2\pi\mathrm i x)$.
+
+Replace the prime mean by the mean with weight $C_w$ at sufficiently
+large fixed $w$ using \eqref{cramer} at order $j+1$. Subtract prefix
+sums. The norm controls the mean after polynomial modulation by
+padding into a sufficiently large cyclic group and using cancellation
+of the $(j+1)$st difference on every cube in the interval. Prime powers
+have negligible effect.
+
+Fourier expansion of $C_w$ and the one-parameter quantitative
+Leibman theorem on the circle (\GT, Theorem~2.9) now give
+\[
+                 \theta=a/q+\beta/P^j,\qquad q,|\beta|\ll1 .
+\]
+Indeed one of the finitely many added linear frequencies has a large
+ordinary sum. Look at the leading coefficient, clearing the bounded
+linear denominator as well when $j=1$. Take $a/q$ reduced modulo one.
+
+Along any subsequence fix $a/q$ and let $\beta\to\beta_0$ by extraction.
+If $\beta_0\ne0$, in each reduced residue class $r\bmod q$ the equation
+$a r^j/q+\beta_0 x^j\in\Z$ has finitely many solutions on $[1,2]$.
+By the prime number theorem in fixed progressions the proportion
+in fixed neighborhoods of these points tends to zero with the
+neighborhood lengths. Hence $\beta_0=0$, and $q=1$
+since $p$ is a unit. Now \eqref{scalar-e} gives the claimed bound.
+
+
+\lead{Induction on dimension}
+We first omit the linear cuts. Induct on the dimension of the
+nilmanifold, the case of dimension zero being immediate. Suppose the claim fails along a sequence.
+After translation take the box to be $[1,R]^k$. Either the full mean
+differs from the Haar integral by at least $\eps/2$, or for a positive
+proportion of the primes there is a residue box on which that happens.
+In the second case use $x=py+r$, with $|r_i|\le p$. A boundary strip
+of relative size $O_k(p/R)$ gives equal side lengths.
+
+Apply the quantitative Leibman theorem in equal boxes
+(\GT, Theorem~8.6 with the correction in \cite[\S3]{erratum}).
+There is a nontrivial horizontal character of bounded complexity.
+In the second case use the same one on a positive proportion of the
+primes by pigeonholing. Write its real lift as $\chi$ and
+$\chi(g(x))=\sum_\nu a_\nu x^\nu$.
+After multiplying the character by a bounded factorial to convert from
+binomial to ordinary coefficients, the full-box alternative gives
+$\nt{a_\nu}\ll R^{-|\nu|}$ for all $|\nu|\ge1$.
+
+In the subgrid alternative the analogous bounds are
+$O((P/R)^{|\nu|})$ for the coefficients in $y$.
+Descend by total degree. At the current degree the contribution of
+higher terms to the coefficient of $y^\nu$ is integral up to
+$O((P/R)^{|\nu|})$, since their coefficients already have the required
+accuracy and $|r_i|\le p$. This leaves \eqref{scalar-e} with $j=|\nu|$
+and $\theta=a_\nu$. Thus in both cases
+\[
+                   \chi(g(x))=U(x)+V(x)
+\]
+where $V$ has integral coefficients and the coefficients of $U$ are
+$O(R^{-|\nu|})$, including the constant after reduction.
+
+\lead{Removing the character}
+Take $\gamma\in\Gamma$ with $\chi(\Gamma)=q\Z$, $\chi(\gamma)=q>0$.
+We can fix $\chi,q,\gamma$ along a subsequence. Put
+\[
+             h(x)=\gamma^{-U(x)/q}\,g(x)\,\gamma^{-V(x)/q}.
+\]
+Then $h$ lies in the connected rational group $\ker\chi$ and has
+bounded polynomial degree. Here powers use the real one-parameter
+subgroup. The polynomial assertions follow in rational exponential
+coordinates from the finite Baker--Campbell--Hausdorff formula, allowing
+a stretched filtration of bounded degree for this induction. More
+explicitly, for ordinary log degree at most $D\ge1$ use lower central
+level $\lceil j/D\rceil$ at index $j\ge1$. A term of bracket length
+$l$ has degree at most $lD$, as required by the Taylor criterion
+in \cite[Appendix B]{GTZ}.
+
+On each residue modulo $q$ the right translate $\gamma^{V(x)/q}$
+is fixed modulo $\Gamma$. Conjugate $h$ by this fixed rational translate
+and absorb the translate on the left into the observable. Freeze
+$\gamma^{U(x)/q}$ on a fixed fine mesh, with uniformly small error.
+On each piece apply the induction hypothesis to the smaller nilmanifold,
+reindexing the residue class affinely. For $p\nmid q$ the subgrid
+stays a residue subgrid, and piece masses agree up to $o(1)$ by
+$P=o(R)$. There are only finitely many pieces. Refining the mesh gives
+the contradiction. Linear cuts follow by the same mesh argument since
+boundary boxes have small total mass on both grids. \hfill$\square$
+
+\section{The short-interval input and its Lean statement}\label{bridge}
+We give the proposed proof of \eqref{L}. The number-theoretic
+hypothesis used here is
+\begin{equation}\label{grh}
+  L(s,\chi)\ne0\qquad
+  \left(\Re s>\tfrac12,\quad\chi\ne\chi_0\ \text{or}\ s\ne1\right)
+\end{equation}
+for every Dirichlet character of every modulus $q\ge1$, including
+imprimitive characters. We take this as an external input. For the
+precise statement see \cite[item 3]{record}. The Lean files here
+do not import or recheck that verification.
+
+\subsection{The checked implication}\label{lean}
+We use the module
+\repo{LaunchFinish}{Liouville.LaunchFinish} of \cite{code},
+imported directly by \code{ShortOrderCore.lean}. The theorem \code{short\_order\_of\_inputs}
+in the namespace \code{Liouville.FixedOrder} takes $r$ and the six
+hypotheses below. The links in the first column point to their
+definitions in that development, except for the last which is
+defined in the accompanying file.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Hypothesis & Content & Section\\
+\midrule
+\repo{PrefixFormula}{Prefix.FormulaInput}& Twisted prime sums & \ref{perron}\\
+\repo{CoeffInput}{Coeff.LinearInput}& Uniform congruence count & \ref{mixing}\\
+\repo{LaunchLocal}{Launch.ChartInput}& Class-two quotient & \ref{quot}\\
+\repo{LaunchLocal}{Launch.FactorInput}& One horizontal character & \ref{factor}\\
+\repo{LaunchLocal}{Launch.SieveInput}& Local large sieve & \ref{sieve}--\ref{close}\\
+\code{ChartInverseOrder} $r$& Interval inverse theorem & \ref{chartinv}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Its conclusion \code{ShortOrder} $r$ is \eqref{L}. A cube is recorded
+by its labelled vertices in $\{0,\ldots,H-1\}$, constrained to be
+affine in the $r$ Boolean coordinates. The origin and singleton
+vertices recover the integer increments uniquely, including for
+degenerate cubes. Thus the normalization agrees with ours.
+
+For clarity, the first five inputs give the following result via
+\code{short\_of\_inputs}. Fix a polynomial orbit chart and a Lipschitz
+bound. Let $P_H(n)$ be the supremum of the absolute normalized
+correlations with $\lambda$ on $n+\{0,\ldots,H-1\}$, over the paths
+and one-bounded real observables in that chart. Then the mean of
+$P_H(x+1)$ for $Y\le x<2Y$ is $o(1)$ in the range of \eqref{L}.
+The sixth input asserts that for each $\eps>0$ one can choose
+one chart, one Lipschitz bound and $\delta>0$ such that on every
+sufficiently long interval a norm of at least $\eps$ implies a
+peak of at least $\delta$. Averaging the pointwise inequality
+\[
+       \|\lambda\|_{U^r(x+[H])}\le\eps+\delta^{-1}P_H(x+1)
+\]
+then proves the claim.
+
+Both this implication and the scalar lemma of
+Section~\ref{backward} use only the standard Lean axioms in their
+audit. The hypotheses occur in the types. The following arguments
+supply them mathematically. In particular the geometric hypotheses
+range over all the triangular models below, even when the initial
+inverse theorem supplies a single chart.
+
+\subsection{A twisted explicit formula uniform in the modulus}\label{perron}
+Assume \eqref{grh}. For $x\ge3$, $v\in\R$ and $\chi\bmod q$ we prove
+\begin{equation}\label{explicit}
+ \sum_{n<x}\Lambda(n)\chi(n)n^{iv}
+   =\one_{\chi=\chi_0}\frac{x^{1+iv}}{1+iv}
+      +O\!\left(x^{3/4}\log^3(2qx(2+|v|))\right)
+\end{equation}
+with an absolute implied constant. For fixed $\chi$ this gives
+\repo{PrefixFormula}{Prefix.Estimate}, including the strict
+upper endpoint. Uniformity in $q$ will matter in Section~\ref{mixing}.
+
+\lead{Controlling the logarithmic derivative}
+Let $\delta=\one_{\chi=\chi_0}$ and
+$F(s)=L(s,\chi)((s-1)/(s+1))^\delta$, with the removable value at
+one. On the disk of radius $7/5$ about $2+it$ this function is
+holomorphic and nonzero by \eqref{grh} and the nonzero principal
+residue. Its modulus is $O(q(2+|t|)^2)$. Indeed
+$\sum_{n\le u}\chi(n)=\delta u\varphi(q)/q+O(q)$ by periodicity.
+Partial summation integrates the error against $s u^{-s-1}$ from one
+to infinity, and the removed pole accounts for the main term.
+At the center $|F|$ is bounded above and below by absolute constants
+by the Euler product at real part two.
+
+Choose the logarithm at the center with bounded imaginary part.
+Borel--Carath\'eodory on a disk of radius $4/3$ followed by Cauchy's
+estimate gives
+\[
+           |F'/F(\sigma+it)|\ll\log(2q(2+|t|))
+                      \qquad(3/4\le\sigma\le3).
+\]
+Restoring the pole factor costs $O(1)$ on the shifted vertical line
+and the two horizontal segments used below.
+
+\lead{Perron inversion}
+Put $y=\lceil x\rceil-1/2$, $c=1+1/\log y$, $T=y^2+|v|+2$.
+Use truncated Perron on $-L'/L(s-iv,\chi)y^s/s$, on the line
+$\Re s=c$ to height $T$. The truncation costs $O(y\log^2 y/T)$.
+For $y/2<n<2y$ sum $O(y\log y/(T|n-y|))$ using the half-integer
+cutoff. Outside this range use $\sum\Lambda(n)n^{-c}\ll\log^2 y$.
+
+Shift to $\Re s=3/4$, crossing just the possible pole at $1+iv$.
+The horizontal integrals cost $O(y\log(2qT)/T)$ and the new vertical
+integral $O(y^{3/4}\log(2qT)\log T)$. The residue is the displayed
+main term at $y$. Changing its endpoint to $x$ costs at most one
+by differentiation. This proves \eqref{explicit}.
+
+
+\subsection{The congruence count for the prime graph}\label{mixing}
+We give the short Fourier proof of the required form of
+Pilatte's estimate~\cite[Lemma A.1]{Pilatte}. Take $P^3\le Y$, $Y\to\infty$,
+with $P$ eventually above every fixed power of $\log Y$.
+Write $\Q=[P,2P)\cap\{\text{primes}\}$, $Q=|\Q|$.
+Let $U,V\subset[Y/2,2Y]$ be $1$-separated sets with unit labels
+$a_x,b_y$ modulo $e$, $1\le e\le Y^B$ for fixed $B$. We count
+\[
+ x\in U,\quad y\in V,\quad p,q\in\Q,\quad
+ |px-qy|\le P/10,\quad (pq,e)=1,\quad q a_x=p b_y\bmod e .
+\]
+For a character $\chi\bmod e$ set
+\[
+ S_U(t,\chi)=\sum_{x\in U}\chi(a_x)x^{it},\qquad
+ F(t,\chi)=\sum_{p\in\Q}\overline{\chi(p)}p^{it}
+\]
+and define $S_V$ with labels $b_y$. For a counted tuple,
+$|\log(px/qy)|\le1/(5Y)$. The squared sinc kernel
+$\left(\sin(Yz/2)/(Yz/2)\right)^2$ majorizes a positive constant
+on this range. Its Fourier representation is the integral against
+$(1-|t|/Y)_+\,dt/Y$. Character orthogonality and the triangle
+inequality bound the count by a constant times
+\[
+ \frac{1}{Y\varphi(e)}
+    \sum_{\chi\bmod e}\int_{-Y}^Y
+              |S_U(t,\chi) S_V(t,\chi)|\,|F(t,\chi)|^2\,dt .
+\]
+The labels occur as $\chi(a_x)\overline{\chi(p)}$ and its counterpart
+for $(y,q)$, giving precisely the stated orientation.
+
+By \eqref{explicit}, removing higher powers and partially summing
+$1/\log p$ on the band,
+\[
+ |F(t,\chi)|\ll_B \one_{\chi=\chi_0}\frac{Q}{1+|t|}
+                  +P^{3/4}\log^3(2Y) \qquad(|t|\le Y).
+\]
+Here $Q\asymp P/\log P$ by the prime number theorem. The square of
+the principal term contributes at most a constant times
+$|U||V|Q^2/(Y\varphi(e))$ by integration of $(1+|t|)^{-2}$.
+For the other term use $\int_{-Y}^Y|S_U|^2dt\ll Y|U|\log(2Y)$,
+by integrating each pair and summing $O(Y/|x-x'|)$ off the
+diagonal. Cauchy--Schwarz gives error
+$O_B(P^{3/2}\log^7(2Y)\max(|U|,|V|))$, eventually bounded by
+$O_B(P^{7/4}\max(|U|,|V|))$. This proves
+\repo{CoeffInput}{Coeff.LinearInput} with saving exponent $1/4$.
+
+
+\subsection{The full class of triangular models}\label{models}
+An input \repo{MalcevModel}{MalcevModel} identifies a group $G$
+with $\R^d$, identity zero, by coordinates in which
+\[
+          (xy)_i=x_i+y_i+P_i(x_{<i},y_{<i}),\qquad P_i\in\mathbb Q[X,Y].
+\]
+The lattice is
+exactly the set of integer-coordinate points. There is a surjection
+onto a compact metric space with fibres the cosets $x\Gamma$.
+Its metric satisfies
+\[
+          d_Y(\pi x,\pi y)\le C\sum_i |(xy^{-1})_i|.
+\]
+All statements can be transported along the coordinate bijection.
+
+\lead{Lie and rational structure}
+Inversion is rational polynomial by triangular substitution.
+The coordinate tails form a central series since the group law in
+the next coordinate is additive modulo the remaining tail when one
+factor is in that tail. Thus $G$ is a connected simply connected
+nilpotent Lie group. The lattice is cocompact by successive right
+reduction of coordinates into $[0,1)$.
+
+For clarity the coordinates used here admit rational polynomial
+changes to logarithmic coordinates. At $n\in\N$ the coordinates of
+$x^n$ are rational polynomials in $n$ and $x$, by induction in $i$
+and discrete summation of the multiplication law. In coordinate $i$
+the leading dependence on $x_i$ is $nx_i$. Extend the formula to
+real $n$. The one-parameter subgroup identity holds by polynomial
+identity, so the derivative at zero is $\log x$. This gives a
+triangular rational polynomial with diagonal one, with inverse of
+the same kind. The Lie brackets are rational by the group law,
+and the logs of lattice points span over the rationals with bounded
+denominators. The latter follows also by looking at the integer
+coordinate unit vectors.
+
+We use standard Mal'cev theory for rational connected subgroups,
+quotients and their lattices, as in \GT, Appendix~A, and
+Matom\"aki et al.~\cite{MRTTZ}, \S4.1 and Appendix~B. In particular rational subgroups
+have adapted coordinates with an integer lattice and rational
+polynomial changes of variables. The displayed metric bound implies
+that the induced map from the usual smooth compact quotient to $Y$
+is Lipschitz, by local comparison in smooth sections and compactness.
+Thus every input observable pulls back to a Lipschitz observable.
+Ordinary polynomial coordinate degrees remain bounded under every
+fixed change used here.
+
+
+\subsection{Packaging the inverse theorem in one chart}\label{chartinv}
+For a fixed nilmanifold with lattice-adapted coordinates of the
+preceding kind, take as paths all projected sequences with ordinary
+coordinate polynomials of degree at most $D$. This family is stable
+under $n\mapsto a+dn$ for $a\ge0$ and positive integers $d$.
+Use a smooth quotient metric induced by a right-invariant metric on
+the group. The required global metric bound follows near the identity
+from the local coordinate estimate and elsewhere from compactness.
+
+\lead{The parameter requirement}
+We verify the finite-dimensional parametrization required by
+\repo{OrbitCharts}{OrbitCharts}. Starting with a path in polynomial
+coordinates, process coordinates in increasing order. Right multiply
+by the lattice path with just coordinate $i$ nonzero, an
+integer-coefficient polynomial canceling the integer parts of all
+coefficients of the current coordinate. This preserves the coset at
+each integer, leaves earlier coordinates unchanged, and gives
+coefficients in $[0,1)$ at $i$. Later degrees increase by a bounded
+factor plus a bounded amount at each of finitely many steps by the
+triangular multiplication law.
+
+Pad the final degrees with zeros to one fixed bound. Use the
+resulting entire coefficient box as a parameter cube, adding a
+dummy parameter if needed in dimension zero. The definition only
+requires that every path be represented. For two parameters at
+supremum distance at most $\delta$ and $0\le t<B$, $B\ge1$,
+the coordinates of the right difference $g_x(t)g_y(t)^{-1}$ are
+$O(B^a\delta)$ for a fixed exponent $a$. Indeed these are polynomials in the
+parameters and $t$ vanishing on the parameter diagonal. Apply the
+metric bound. This proves the chart requirements, including the
+uniform dependence on $B$.
+
+\lead{The inverse theorem}
+For fixed $\eps>0$ apply GI($r-1$) at $\min(\eps,1)$. Use the finite list of $(r-1)$-step nilmanifolds
+and the positive correlation threshold supplied by the interval
+inverse theorem in Section~\ref{inverse}. On a product of that list,
+choose the witness in its coordinate and constants in the others.
+The observable may ignore all other coordinates. A linear orbit
+$g^n x$ has uniformly bounded degree in these coordinates. The
+product has one degree bound, one Lipschitz bound and one chart
+as just constructed. Rotate the observable and take a real part.
+
+This supplies the existential chart and model in
+\code{ChartInverseOrder} $r$. An interval starting at any $n$ uses the
+same chart. Changing $[1,B]$ to $[0,B-1]$ only translates the
+polynomial path, and the supremum defining \code{peak} includes
+the resulting test.
+
+
+\subsection{The quotient and its polynomial path group}\label{quot}
+For \repo{LaunchLocal}{Launch.ChartInput} take the quotient by the
+third lower central subgroup. Call it $G'$ and write $\Gamma'$ for
+the projected lattice. The subgroup is rational. Take a basis of
+the projected lattice in the abelianization and lift it by elements
+of $\Gamma'$. Complete by a basis of the lattice in $[G',G']$.
+The logarithms of these elements give an ordered basis. Second-kind
+coordinates in this order are integral precisely on $\Gamma'$,
+by projecting first to the abelianization and then to the center.
+
+\lead{Two coordinate conventions}
+Write $(u,v)$ for first-kind log coordinates in this basis.
+Brackets of the horizontal basis vectors are integral in the
+central basis, since in class two they are logs of the corresponding
+group commutators. With $B$ the resulting integral skew bilinear
+map and $z=2v$, the group law becomes
+\[
+            (u,z)(u',z')=(u+u',z+z'+B(u,u')) .
+\]
+Both coordinates are integral on lattice points by the ordered
+exponential formula. For the Lean fields this gives separation,
+coordinate gap one, and bounded products and inverses of bounded
+sets. Equal horizontal coordinates give a central difference with
+ordinary coordinate subtraction. Conjugation $y^{-1}xy$ adds
+$2B(u_x,u_y)$ vertically. Take the coefficient chart tensor $B$,
+denominator one, and for its nonzero component the integer matrix
+$2B_j$. Horizontal integral forms pull back to lattice-integral
+nonzero characters when the coefficient vector is nonzero.
+
+If $B=0$, nilpotence gives $[G,G]=1$ since the second and third
+terms of its lower central series coincide. Then the quotient is
+the original group and the map to $Y$ factors continuously through
+the angles $2\pi u$ as required.
+
+\lead{Path group}
+For a large fixed $D'$ take all paths of degree at most $D'$
+horizontally and $2D'$ vertically. This is a group by the formula
+above, stable under rescaling. Take $D'$ large enough to contain the
+images of all the input paths of the specified degree, using the
+fixed polynomial quotient map. For \repo{TowerLattice}{Tower.Charts},
+suppose $g(ra n)\in\Gamma'$ for all $n\in\Z$, $r>0$, $a\in\N$
+positive. Second-kind coordinates of $g(ra n)$ then have rational
+coefficients by interpolation. Substitute $n/a$ and use the rational
+coordinate changes. The second-kind coordinates of $g(rn)^k$ are
+rational polynomials in $n,k$. Their integrality is exactly the
+required simultaneous test, even for negative integers.
+
+
+\subsection{Factoring out one horizontal character}\label{factor}
+We verify \repo{LaunchLocal}{Launch.FactorInput}. Let $\chi:G\to\R$
+be a nonzero homomorphism, integral on $\Gamma$ and bounded on
+the unit coordinate box. It is continuous, since bounding its value
+on a large fixed power of an element bounds its value near the
+identity by the reciprocal of that power times a constant.
+Its lattice image is $r\Z$, $r\ge1$. A zero image would give a
+bounded real homomorphism by compactness. In log coordinates $\chi$
+is linear and rational by Section~\ref{models}.
+
+Choose $\gamma_0\in\Gamma$ with $\chi(\gamma_0)=r$. The hypothesis
+on the horizontal polynomial is
+\[
+ \chi(g(t))=U(t)+V(t),\quad
+ \deg U,\deg V\le b,\quad \sup_{[x,x+H]}|U|\le c,\quad
+ V(\Z)\subseteq\Z .
+\]
+Use the decomposition
+\[
+    e(t)=\gamma_0^{U(t)/r},\qquad \gamma(t)=\gamma_0^{V(t)/r},
+                  \qquad h(t)=e(t)^{-1}g(t)\gamma(t)^{-1}.
+\]
+Real powers use the one-parameter subgroup. Thus $h$ is polynomial
+of uniformly bounded degree in the proper connected rational subgroup
+$\ker\chi$. The degree follows by the rational group law and fixed
+coordinate changes.
+
+\lead{A finite family of tests}
+Finite differences show $b!V$ has integer coefficients. On integer
+arguments the coset $\gamma(n)\Gamma$ depends only on
+$n\bmod rb!$ and has one of the representatives $\gamma_0^{j/r}$
+with $0\le j<r$. For a fixed representative $y$ rewrite the orbit as
+$e(n)y(y^{-1}h(n)y)\Gamma$. Polynomial interpolation on the
+rescaled unit interval gives $|U'|\ll_{b,c}1/H$. Freeze $e$ on a
+fixed number of subintervals with pointwise error below $\eps$ in
+the observable, by compactness. The frozen left multipliers belong
+to a fixed compact set, so the induced observables on the subgroup
+quotient have uniformly bounded Lipschitz norms.
+
+Use the chart construction in Section~\ref{chartinv} on that quotient
+and shift the path to $x+1+i$, $0\le i<H$. Each piece and residue
+class now supplies one term cut to a subinterval of $[0,H)$ and
+multiplied by a periodic indicator in $i$. A uniform upper bound on
+the number of terms allows zero padding. This is the pointwise
+approximation by a \repo{LaunchLocal}{Mixture}, with a fixed finite
+family chosen before $H,x,g$ and dimension strictly smaller than that
+of the original group.
+
+
+\subsection{What must hold on a common interval}\label{sieve}
+The final input is \repo{LaunchLocal}{Launch.SieveInput}. We adapt
+the argument of Matom\"aki et al.~\cite{MRTTZ}, Proposition~4.11. We give the details
+because the conclusion needed here is uniform over the common weight
+and the location, and a right rational translate may require a
+finite cover.
+
+Fix $G,\Gamma$ as in Section~\ref{models} of positive dimension,
+a Lipschitz function $F$ bounded by one, a degree bound and $\eta>0$.
+Let $I=(x,x+H]$ with $x$ a nonnegative integer. Consider hits
+\[
+     \left|\sum_{n\in I_i} f(n) F(g_i(n)\Gamma)\right|>\eta H
+\]
+with $I_i\subset I$ integer subintervals, $|f|\le1$ fixed across
+the family and polynomial paths $g_i$ of the prescribed degree.
+For all sufficiently large $H$, sufficiently many hits force either
+a correlation of size $>\delta H$ with a lower-dimensional test
+or two distinct indices with
+\begin{equation}\label{compare}
+         g_j(t)=e(t)g_i(t)\gamma(t),\qquad \gamma(\Z)\subset\Gamma .
+\end{equation}
+The degrees and $\sup_{|t-x|\le200H}|\log e(t)|$ must be bounded
+uniformly, and the reverse comparison is required as well.
+
+\lead{Lower-dimensional tests}
+Use subinterval restrictions of the following two types, with fixed
+bounds and rational subgroups. In the first, $S<G$ is a proper
+connected rational subgroup, $c$ ranges over a compact set, $h$
+is polynomial in $S$, and $\gamma$ has bounded rational coefficient
+denominators in logarithmic coordinates. The test is
+$F(c\,h(n)\gamma(n)\Gamma)$. On the integers the sequence
+$\gamma(n)\Gamma$ has bounded period and finitely many possible
+values. Indeed the second-kind coordinates of
+$\gamma(n)^{-1}\gamma(n+Q)$ are rational polynomials of bounded
+denominator vanishing at $Q=0$, hence integral for fixed sufficiently
+divisible $Q$. Values at integer points reduce to a compact box
+with bounded denominators by the triangular law. On each residue,
+choose a rational representative $y$ and use $y^{-1}Sy$ with the
+observable translated on the left by $cy$.
+
+For the second type let $E_U$ be averaging on the compact fibres
+over the quotient by a connected nontrivial rational normal
+subgroup $U$. Write $\Pi_U=1-E_U$. Use
+$(F-\Pi_{U_1}\cdots\Pi_{U_m}F)(g(n)\Gamma)$ for fixed such $U_j$
+and bounded degree. We explain next why these tests suffice.
+
+
+\subsection{Factoring a tuple on all fixed finite covers}\label{covers}
+Each $E_U$ is a $G$-equivariant orthogonal projection onto the
+$U$-invariants. It preserves the $V$-invariants, so the projections
+commute and $E_U E_V=E_{UV}$. These averages preserve
+Lipschitz functions by smooth local trivializations on a finite
+compact cover. Expanding the second test in Section~\ref{sieve}
+therefore gives a fixed finite sum of observables on proper
+quotients, with bounded Lipschitz norms. Both types of tests are
+covered by the finite families of Section~\ref{chartinv} after
+translation to $x+1+i$, splitting residue classes and normalizing
+by fixed constants. A large correlation with a sum gives one with
+a summand, losing a fixed factor. Thus in \code{Mixture} even one
+term suffices for this alternative.
+
+\lead{A qualitative factorization}
+Fix an integer $k\ge2$ with $k>4/\eta^2$. For a sequence of $k$-tuples of hits with
+$H\to\infty$, pass to a subsequence on which
+\[
+                   (g_1,\ldots,g_k)=\varepsilon h\gamma
+\]
+in $G^k$. Here all degrees are bounded, $\log\varepsilon$ is
+bounded on $I$, $\gamma$ has bounded denominators, and $h$ takes
+values in a fixed connected rational subgroup $S$.
+We require that on every fixed finite cover $S/\Delta$,
+$\Delta\le S\cap\Gamma^k$ of finite index, $h(n)\Delta$ become
+Haar distributed on every progression in $I$ of length $\gg H$.
+This means uniform convergence for each fixed continuous test and
+each fixed positive relative length threshold.
+
+To prove this, start with $S=G^k$. Upon failure choose an offending
+fixed cover and progressions $a+b[1,M]$ with $M\gg H$ and $b$
+fixed after extraction. By \GT, Theorem~2.9 on the cover, after
+Lipschitz approximation and a further extraction, some fixed
+nonzero horizontal character with real lift $\xi$ has
+\[
+  \xi(h(a+bt))=\sum_{j=0}^D\alpha_j\binom tj,\qquad
+                   \nt{\alpha_j}\ll M^{-j}\quad(j\ge1).
+\]
+For ordinary log degree at most $D\ge1$, use the lower central
+filtration with level $\lceil j/D\rceil$ at index $j\ge1$. The
+polynomial condition follows by Taylor expansion in the Lie algebra
+and the finite Baker--Campbell--Hausdorff formula.
+Subtract nearest integers and set $t=(u-a)/b$ to write
+$\xi(h(u))=A(u)+B(u)$ with $A$ bounded on $I$ and $B$ of bounded
+denominators. Choose a rational Lie vector $v$ with $\xi(\exp v)=1$.
+Replace $h$ by $\exp(-Av)h\exp(-Bv)$ in $\ker\xi$, absorbing the
+two inverse factors on the left and right. The rational group law
+preserves the required bounds. Each failure decreases dimension,
+even when the next offending cover changes. This proves the assertion.
+
+
+\subsection{Why a pair must be related by an automorphism}\label{pair}
+There exist finite lists of test data and rational automorphisms,
+uniform bounds, $\delta>0$ and $H_0$ such that for $H\ge H_0$ every
+$k$-tuple of hits gives a lower-dimensional correlation exceeding
+$\delta H$ or contains a pair satisfying
+\begin{equation}\label{auto}
+              g_j=e_{ij}\,\varphi(g_i)\,\gamma_{ij}
+\end{equation}
+for a listed automorphism, with $e_{ij}$ bounded on $I$ and
+$\gamma_{ij}$ of bounded denominators. Degrees are bounded.
+Otherwise exhaust the countable rational data and integer bounds,
+including the compact radii. Choose failures with $H\to\infty$,
+normalized test correlations tending to zero for every fixed
+datum, and no pair of any fixed listed type. Apply Section~\ref{covers} to this sequence.
+
+Each projection $\pi_i:S\to G$ is onto. Otherwise freeze
+$\varepsilon_i$ on a fixed fine subdivision of $I$, giving a
+contradiction by the first test. The freezing error can be made
+arbitrarily small since interpolation gives
+$(\log\varepsilon)'=O(1/H)$ on $I$. Put
+$U_{ij}=\pi_i(\ker\pi_j)$ for $i\ne j$. These groups are connected,
+rational and normal by the Lie algebra description and surjectivity.
+Apply $\Pi_{U_{ij}}$ for every nontrivial such group to $F$ to get
+$F_0$. Then $\|F_0\|_2\le1$ and all the hits with $F_0$ still have
+size at least $(\eta-o(1))H$ by the second test.
+
+\lead{Computing the Gram matrix}
+Freeze $\varepsilon$ to $c$ and split the integers by the period of
+$\gamma(n)\Gamma^k$. For a representative $y$ of the coset,
+integrate the tuple $c\,u\,y\Gamma^k$ with $u$ Haar on
+\[
+              S/\Delta_y,\qquad
+              \Delta_y=S\cap\Gamma^k\cap y\Gamma^k y^{-1}.
+\]
+This is a fixed finite cover by rational commensurability.
+The replacement on any subinterval costs $o(H)$ in the sum by
+Section~\ref{covers}, taking a finite net for $c$ and then refining
+the subdivision. Pieces shorter than a small fixed fraction can be
+discarded at arbitrarily small total cost, since their number is
+fixed before that fraction is chosen.
+
+Each marginal is Haar. The cross integral for $i,j$ is zero if
+$U_{ij}$ is nontrivial. Indeed the joint law is invariant under
+translations by $U_{ij}$ in coordinate $i$ alone, using $\ker\pi_j$
+and normality to absorb $c_i$. Disintegrate over the other coordinate
+and the quotient of the first by $U_{ij}$. Invariance for a countable
+dense subgroup implies invariant conditional probabilities on the
+compact fibres, on which $F_0$ has mean zero.
+
+
+\subsection{From rational translates to lattice translates}\label{close}
+If each pair has a nontrivial $U_{ij}$ in at least one direction,
+the vectors $\one_{I_i} F_0(g_i\Gamma)$ have squared norms at most
+$H+o(H)$ and pairwise inner products $o(H)$ by Section~\ref{pair}.
+Align their correlations with $f$ by signs and apply
+Cauchy--Schwarz to their sum. This gives
+\[
+         k^2(\eta-o(1))^2 H^2\le H\big(kH+o(H)\big),
+\]
+a contradiction. Thus some pair has both groups trivial. The
+two-coordinate image of $S$ is then the graph of a rational
+automorphism $\varphi$ by the Lie algebra description. We obtain
+\eqref{auto} with
+\[
+  e_{ij}=\varepsilon_j\varphi(\varepsilon_i)^{-1},\qquad
+  \gamma_{ij}=\varphi(\gamma_i)^{-1}\gamma_j .
+\]
+This contradicts exhaustion, establishing the finite lists and
+threshold in Section~\ref{pair}.
+
+\lead{Passing to lattice translates}
+Suppose the lower alternative fails. In a sufficiently large family
+of $K$ hits every $k$-subset contains a related pair with uniform
+bounds. Counting subsets gives at least
+$\binom Kk/\binom{K-2}{k-2}$ such ordered pairs. Choose a common
+first index $i$ with $\gg K$ partners. There are only finitely
+many possible $\varphi$ and sequences $\gamma_{ij}(n)\Gamma$ on
+$\Z$. For $K$ large enough two distinct partners $j,j'$ have both
+data identical. Consequently
+\[
+      g_j=e_{ij}e_{ij'}^{-1}\,g_{j'}\,\gamma_{ij'}^{-1}\gamma_{ij}.
+\]
+The right factor is lattice-valued on all integers. The left factor
+has bounded coordinates on $I$ and hence also on $|t-x|\le200H$
+by fixed-degree polynomial interpolation. Inverting the two factors
+gives the reverse comparison. All bounds can be fixed before
+$x,H,f$ are specified, giving \repo{LaunchLocal}{Launch.SieveInput}.
+
+These verifications give the six inputs to
+\code{short\_order\_of\_inputs} under \eqref{grh}, and hence
+\eqref{L}. This completes the argument for Theorem~\ref{main}.
+\hfill$\square$
+
+\begin{thebibliography}{99}
+\bibitem{Chowla}
+S.~Chowla, \emph{The Riemann Hypothesis and Hilbert's Tenth Problem},
+Gordon and Breach, New York, 1965.
+
+\bibitem{U3}
+B.~Green and T.~Tao, \arx{math/0503014}{An inverse theorem for the
+Gowers $U^3(G)$ norm}, \emph{Proc. Edinb. Math. Soc.} \textbf{51}
+(2008), 73--153.
+
+\bibitem{GT}
+B.~Green and T.~Tao, \arx{0709.3562}{The quantitative behaviour of
+polynomial orbits on nilmanifolds}, \emph{Ann. of Math.} \textbf{175}
+(2012), 465--540.
+
+\bibitem{erratum}
+B.~Green and T.~Tao, \arx{1311.6170}{On the quantitative distribution
+of polynomial nilsequences, erratum}, \emph{Ann. of Math.}
+\textbf{179} (2014), 1175--1183.
+
+\bibitem{GTZ}
+B.~Green, T.~Tao and T.~Ziegler, \arx{1009.3998}{An inverse theorem
+for the Gowers $U^{s+1}[N]$-norm}, \emph{Ann. of Math.}
+\textbf{176} (2012), 1231--1372.
+
+\bibitem{MRTTZ}
+K.~Matom\"aki, M.~Radziwi\l\l, T.~Tao, J.~Ter\"av\"ainen and T.~Ziegler,
+\arx{2007.15644v3}{Higher uniformity of bounded multiplicative functions
+in short intervals on average}, \emph{Ann. of Math.} \textbf{197}
+(2023), 739--857.
+
+\bibitem{Pilatte}
+C.~Pilatte, \arx{2604.26564}{Improved bounds for the Fourier
+uniformity conjecture}, arXiv:2604.26564 (2026).
+
+\bibitem{Tao2}
+T.~Tao, \arx{1509.05422}{The logarithmically averaged Chowla and
+Elliott conjectures for two-point correlations}, \emph{Forum Math. Pi}
+\textbf{4} (2016), e8.
+
+\bibitem{equiv}
+T.~Tao, \arx{1605.04628}{Equivalence of the logarithmically averaged
+Chowla and Sarnak conjectures}, in \emph{Number Theory -- Diophantine
+Problems, Uniform Distribution and Applications}, Springer, 2017,
+391--421.
+
+\bibitem{odd}
+T.~Tao and J.~Ter\"av\"ainen, \arx{1708.02610}{The structure of
+logarithmically averaged correlations of multiplicative functions,
+with applications to the Chowla and Elliott conjectures},
+\emph{Duke Math. J.} \textbf{168} (2019), 1977--2027.
+
+\bibitem{uniformity}
+T.~Tao and J.~Ter\"av\"ainen, \arx{2107.02158v4}{Quantitative
+bounds for Gowers uniformity of the M\"obius and von Mangoldt functions},
+arXiv:2107.02158v4, \href{https://doi.org/10.4171/JEMS/1404}{JEMS,
+DOI 10.4171/JEMS/1404}.
+
+\bibitem{code}
+\href{https://github.com/CaptainSude/binary-disjunctivity-of-liouville-sign-constant/tree/350b2149b4089c2b8699b6be7a79f28444d5ae97}{\emph{The Liouville-Sign Constant Is Binary Disjunctive}},
+Lean development, revision \code{350b2149b408}, Lean 4.24.0.
+
+\bibitem{record}
+A.~V.~Sutherland, \href{https://math.mit.edu/~drew/grh/}{Verification
+files for the Lean proof of the Riemann Hypothesis}, MIT, 2026.
+See statement 3 for Dirichlet $L$-functions.
+\end{thebibliography}
+
+\end{document}

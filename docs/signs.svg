@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200" role="img" aria-labelledby="title desc">
+  <title id="title">The sixteen possible strings of four Liouville signs</title>
+  <desc id="desc">Each column is one possible pattern from n to n plus three. Teal plus symbols indicate an even number of prime factors, amber minus symbols an odd number. Columns run in binary order from all plus to all minus.</desc>
+  <rect width="880" height="200" rx="14" fill="#f6f8fa"/>
+  <g fill="#24384b" font-family="Georgia, 'DejaVu Serif', serif" font-size="20" text-anchor="middle">
+    <text x="59" y="40">λ(<tspan font-style="italic">n</tspan>)</text>
+    <text x="59" y="84">λ(<tspan font-style="italic">n</tspan> + 1)</text>
+    <text x="59" y="128">λ(<tspan font-style="italic">n</tspan> + 2)</text>
+    <text x="59" y="172">λ(<tspan font-style="italic">n</tspan> + 3)</text>
+  </g>
+  <path d="M111 17V183" stroke="#c6d1d9"/>
+  <g transform="translate(145,34)" aria-label="++++">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(190,34)" aria-label="+++-">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(235,34)" aria-label="++-+">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(280,34)" aria-label="++--">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(333,34)" aria-label="+-++">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(378,34)" aria-label="+-+-">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(423,34)" aria-label="+--+">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(468,34)" aria-label="+---">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(521,34)" aria-label="-+++">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(566,34)" aria-label="-++-">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(611,34)" aria-label="-+-+">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(656,34)" aria-label="-+--">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(709,34)" aria-label="--++">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(754,34)" aria-label="--+-">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(799,34)" aria-label="---+">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#11665f"/><path d="M-8 0h16M0 -8v16" stroke="white" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(844,34)" aria-label="----">
+    <g transform="translate(0,0)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,44)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,88)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,132)"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#f8dfb7"/><path d="M-8 0h16" stroke="#843e16" stroke-width="3.2" stroke-linecap="round"/></g>
+  </g>
+</svg>

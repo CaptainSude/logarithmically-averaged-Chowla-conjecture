@@ -1,0 +1,6 @@
+/.lake/
+/build/
+*.aux
+*.out
+*.synctex.gz
+/paper/*.log

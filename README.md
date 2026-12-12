@@ -22,12 +22,12 @@ The same prediction gives probability $2^{-k}$ for any prescribed pattern on $k$
 
 For fixed distinct integer shifts $h_1,\ldots,h_k$ and any fixed $c>0$, the proposed result under Dirichlet GRH is
 
-$$
-\frac{1}{\log\omega}\sum_{X/\omega<n\le X}
+```math
+\frac{1}{\log\omega}\sum_{X/\omega \lt n \le X}
 \frac{\lambda(n+h_1)\cdots\lambda(n+h_k)}{n}
 \longrightarrow 0
-\qquad ((\log X)^c\le\omega\le X).
-$$
+\qquad ((\log X)^c \le \omega \le X).
+```
 
 Taking $\omega=X$ gives the usual logarithmic mean up to $X$. The argument leaves open the general case of arbitrarily slowly growing $\omega$ and the unweighted Chowla conjecture.
 
